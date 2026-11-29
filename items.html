@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>素材一覧｜グラブル次の一歩ガイド</title>
+<meta name="description" content="グラブルの素材・アイテムの、何に使うか（使い道）と、どのマルチのどの箱で出るか（出る所）の一覧。">
+<meta property="og:title" content="素材一覧｜グラブル次の一歩ガイド">
+<meta property="og:description" content="グラブルの素材・アイテムの、何に使うか（使い道）と、どのマルチのどの箱で出るか（出る所）の一覧。">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4e8c">
+<link rel="stylesheet" href="style.css?v=2.0">
+</head>
+<body>
+<nav class="tabs" aria-label="ページの切り替え">
+  <a href="index.html">ガイド</a>
+  <a href="multi.html">マルチ一覧</a>
+  <a href="items.html" aria-current="page">素材一覧</a>
+</nav>
+<main id="top">
+  <h1>素材一覧</h1>
+  <p class="lead">素材ごとに「何に使うか」と「どこで出るか」をまとめました。「出る所」の札を押すと、<a href="multi.html">マルチ一覧</a>のそのマルチに飛びます。</p>
+  <p><span class="checked">内容を確かめた日: 2026年11月30日</span></p>
+  <div id="item-list"><p>読み込み中…</p></div>
+</main>
+<footer>
+  <span>非公式のファンメイドのページです。ゲームの権利は Cygames に帰属します。</span>
+  <button type="button" id="ver">v2.0</button>
+</footer>
+<a class="totop" href="#top" aria-label="いちばん上へ"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+<script src="version-history.js?v=2.0"></script>
+<script>VersionHistory.attach(document.getElementById('ver'), 'version.json');</script>
+<script src="data.js?v=2.0"></script>
+<script src="lists.js?v=2.0"></script>
+</body>
+</html>

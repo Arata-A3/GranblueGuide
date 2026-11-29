@@ -12,101 +12,20 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f4e8c">
-<style>
-  :root {
-    --bg: #f5f7fb; --card: #fff; --text: #1d2433; --sub: #5a6478; --line: #dde3ee;
-    --main: #1f4e8c; --main-soft: #e6eef9; --ok: #1f7a4d; --ok-soft: #e4f4ec;
-    --warn: #9a5b00; --warn-soft: #fff3dd; --skip: #6b6f7a; --skip-soft: #eef0f3;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #12151c; --card: #1b2029; --text: #e7eaf0; --sub: #a3abba; --line: #2d3442;
-      --main: #7fb0f0; --main-soft: #1d2a3d; --ok: #6fd3a0; --ok-soft: #17302a;
-      --warn: #f2bd63; --warn-soft: #33281a; --skip: #a8adb8; --skip-soft: #23272f;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 12px; }
-  body { margin: 0; background: var(--bg); color: var(--text);
-    font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; line-height: 1.8; font-size: 16px; }
-  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 80px; }
-  h1 { font-size: 1.6em; margin: 8px 0 4px; line-height: 1.4; }
-  h2 { font-size: 1.3em; margin: 44px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--main); line-height: 1.4; }
-  h3 { font-size: 1.1em; margin: 0 0 8px; line-height: 1.5; }
-  p { margin: 8px 0; }
-  a { color: var(--main); }
-  .lead { color: var(--sub); margin: 0 0 12px; }
-  .checked { display: inline-block; font-size: .85em; color: var(--sub); background: var(--card);
-    border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 14px 0; }
-  .icon { width: 1.2em; height: 1.2em; vertical-align: -0.25em; flex: none; }
-  .toc ol { margin: 4px 0; padding-left: 1.4em; }
-  .rules { counter-reset: r; list-style: none; padding: 0; margin: 0; }
-  .rules li { counter-increment: r; position: relative; padding-left: 2.4em; margin: 10px 0; }
-  .rules li::before { content: counter(r); position: absolute; left: 0; top: .1em; width: 1.7em; height: 1.7em;
-    border-radius: 50%; background: var(--main); color: var(--card); font-weight: 700; display: grid; place-items: center; font-size: .9em; }
-  .step { position: relative; border-left: 5px solid var(--main); }
-  .step-no { display: inline-block; font-size: .8em; font-weight: 700; color: var(--card); background: var(--main);
-    border-radius: 6px; padding: 0 8px; margin-bottom: 4px; letter-spacing: .05em; }
-  .box { border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
-  .box-title { display: flex; gap: 6px; align-items: center; font-weight: 700; margin-bottom: 2px; }
-  .do { background: var(--main-soft); }
-  .do .box-title { color: var(--main); }
-  .done { background: var(--ok-soft); }
-  .done .box-title { color: var(--ok); }
-  .note { background: var(--warn-soft); }
-  .note .box-title { color: var(--warn); }
-  .box ol, .box ul { margin: 4px 0; padding-left: 1.4em; }
-  .later { border-left: 5px solid var(--skip); }
-  .later h3 { color: var(--skip); }
-  .unsure { display: inline-block; font-size: .78em; font-weight: 700; color: var(--warn); border: 1px solid var(--warn);
-    border-radius: 6px; padding: 0 6px; margin-left: 4px; white-space: nowrap; vertical-align: .1em; }
-  a.t { color: inherit; text-decoration: underline dotted var(--main); text-underline-offset: 3px; }
-  table { width: 100%; border-collapse: collapse; font-size: .95em; }
-  th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom: 1px solid var(--line); }
-  th { min-width: 4.5em; }
-  td, th { overflow-wrap: anywhere; }
-  .gloss-group { margin: 26px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--main); }
-  .gloss-group:first-child { margin-top: 0; padding-top: 0; border-top: none; }
-  dl.gloss { margin: 0; }
-  dl.gloss dt { font-weight: 700; margin-top: 14px; }
-  dl.gloss dt:target { background: var(--warn-soft); border-radius: 6px; padding: 0 6px; }
-  dl.gloss dd { margin: 2px 0 0 0; color: var(--text); }
-  dl.gloss dd small { color: var(--sub); }
-  .where { display: grid; gap: 8px; }
-  .where a { display: flex; gap: 10px; align-items: center; text-decoration: none; color: var(--text);
-    background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
-  .where a:hover { border-color: var(--main); }
-  .where b { color: var(--main); white-space: nowrap; }
-  .src li { word-break: break-all; font-size: .9em; }
-  footer { max-width: 760px; margin: 0 auto; padding: 0 16px 40px; color: var(--sub); font-size: .85em;
-    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  #ver { cursor: pointer; background: none; border: 1px solid var(--line); color: var(--sub); border-radius: 6px; padding: 2px 10px; font: inherit; }
-  .totop { position: fixed; right: 14px; bottom: 14px; width: 44px; height: 44px; border-radius: 50%;
-    background: var(--main); color: var(--card); display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
-</style>
+<link rel="stylesheet" href="style.css?v=2.0">
 </head>
 <body>
+<nav class="tabs" aria-label="ページの切り替え">
+  <a href="index.html" aria-current="page">ガイド</a>
+  <a href="multi.html">マルチ一覧</a>
+  <a href="items.html">素材一覧</a>
+</nav>
 <main id="top">
   <h1>グラブル 次の一歩ガイド</h1>
   <p class="lead">「やることが多すぎて、何からやればいいか分からない」人のためのページです。上から順に読んで、自分に当てはまるステップから始めてください。</p>
   <p><span class="checked">内容を確かめた日: 2026年11月30日</span></p>
 
-  <div class="card toc">
-    <h3>このページの中身</h3>
-    <ol>
-      <li><a href="#rules">迷ったときの3つの決まり</a></li>
-      <li><a href="#where">いまどこにいるかを確かめる</a></li>
-      <li><a href="#steps">ステップ1～13（順番にやること）</a></li>
-      <li><a href="#later">いまはやらなくていいもの</a></li>
-      <li><a href="#daily">毎日やること（少しだけ）</a></li>
-      <li><a href="#dont">やってはいけないこと</a></li>
-      <li><a href="#rank">ランクについて</a></li>
-      <li><a href="#glossary">用語の意味</a></li>
-      <li><a href="#sources">調べた資料</a></li>
-    </ol>
-    <p>点線の下線が付いた言葉は、押すと<a href="#glossary">用語の意味</a>に飛びます。</p>
-  </div>
+  <p class="lead">点線の下線が付いた言葉は、押すと意味に飛びます。素材の名前は<a href="items.html">素材一覧</a>に、マルチの箱と出る物は<a href="multi.html">マルチ一覧</a>にまとめています。</p>
 
   <h2 id="rules">迷ったときの3つの決まり</h2>
   <div class="card">
@@ -116,261 +35,294 @@
       <li><b><a class="t" href="#g-zokusei">属性</a>は1つに絞る。</b><br>
         6つの属性を同時に育てると、素材が足りなくなって全部が中途半端になります。まずは1つ（「得意属性」と呼びます）を強くし、残りはあとから。</li>
       <li><b>めずらしい素材は、使い道が決まるまで使わない。</b><br>
-        <a class="t" href="#g-hihi">ヒヒイロカネ</a>、<a class="t" href="#g-damas">ダマスカス鋼</a>、<a class="t" href="#g-kongo">金剛晶</a>などは、使うとやり直せません。<a href="#dont">やってはいけないこと</a>も見てください。</li>
+        <a class="t" href="items.html#hihi">ヒヒイロカネ</a>、<a class="t" href="items.html#damas">ダマスカス鋼</a>、<a class="t" href="items.html#kongo">金剛晶</a>などは、使うとやり直せません。<a href="#dont">やってはいけないこと</a>も見てください。</li>
     </ol>
   </div>
 
   <h2 id="where">いまどこにいるかを確かめる</h2>
-  <p>ゲームを開いて、画面の上のほうにある「<a class="t" href="#g-tokkun">シェロカルテの特別訓練</a>」のアイコンを押してください。いまの段（だん）が表示されます。それに合わせて、始めるステップを選びます。</p>
+  <p>ゲームの「<a class="t" href="#g-tokkun">シェロカルテの特別訓練</a>」を開くと、いまの段（だん）が分かります。当てはまるものを押すと、道のりに「いまここ」の印が付きます（このブラウザに覚えておきます）。</p>
   <div class="where">
-    <a href="#s1"><b>ステップ1へ</b>まだ初段～七段の途中</a>
-    <a href="#s2"><b>ステップ2へ</b>七段まで終わって、初伝（八段）にいる</a>
-    <a href="#s3"><b>ステップ3へ</b>初伝が終わって、中伝（九段）にいる</a>
-    <a href="#s4"><b>ステップ4へ</b>中伝まで終わった（上伝が出ている）</a>
-    <a href="#s9"><b>ステップ9へ</b>上伝も終わり、得意属性のマグナ編成がそろった</a>
-    <a href="#s1"><b>ステップ1へ</b>特別訓練のアイコンが見当たらない</a>
+    <a href="#s1" data-now="1"><b>ステップ1へ</b>まだ初段～七段の途中</a>
+    <a href="#s2" data-now="2"><b>ステップ2へ</b>七段まで終わって、初伝（八段）にいる</a>
+    <a href="#s3" data-now="3"><b>ステップ3へ</b>初伝が終わって、中伝（九段）にいる</a>
+    <a href="#s4" data-now="4"><b>ステップ4へ</b>中伝まで終わった（上伝が出ている）</a>
+    <a href="#s9" data-now="9"><b>ステップ9へ</b>上伝も終わり、得意属性のマグナ編成がそろった</a>
+    <a href="#s1" data-now="1"><b>ステップ1へ</b>特別訓練のアイコンが見当たらない</a>
   </div>
 
-  <h2 id="steps">ステップ1～13（順番にやること）</h2>
+  <h2 id="steps">道のり（ステップ1～13）</h2>
+  <p class="lead">ステップを押すと、やることと終わりの目安が開きます。</p>
+  <div class="road">
 
-  <div class="card step" id="s1">
-    <span class="step-no">STEP 1</span>
-    <h3>特別訓練の「七段」まで終わらせる</h3>
-    <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
-      <ol>
-        <li>アイコンが無いときは、メインクエストの8章「鉄の巨人」を先にクリアする（これで特別訓練が出てきます）。</li>
-        <li>特別訓練を開き、属性ごとに並んだお題を上から片付ける。</li>
-        <li>6属性ぶんのお題を全部終えると、次の段に進める。これを七段まで続ける。</li>
-      </ol>
+  <div class="phase" id="p1"><div class="phase-name">初心者<small>特別訓練の七段～中伝</small></div>
+  <details class="node" id="s1" data-n="1">
+    <summary><span class="num">1</span><span class="nt"><b>特別訓練の「七段」まで終わらせる</b><small>特別訓練の初段～七段のお題を片付ける</small></span><span class="here">いまここ</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="node-body">
+      <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
+        <ol>
+          <li>アイコンが無いときは、メインクエストの8章「鉄の巨人」を先にクリアする（これで特別訓練が出てきます）。</li>
+          <li>特別訓練を開き、属性ごとに並んだお題を上から片付ける。</li>
+          <li>6属性ぶんのお題を全部終えると、次の段に進める。これを七段まで続ける。</li>
+        </ol>
+      </div>
+      <p>お題をこなすと、各属性のキャラや武器がもらえます。途中で「リミテッドキャラを1人選ぶ」場面があり、ラカム、カタリナ、オイゲン、ロゼッタ、イオ、闇フェリから1人だけ選べます。迷ったら、攻略サイト（神ゲー攻略）が勧めている<b>ロゼッタかイオ</b>で大丈夫です。</p>
+      <div class="box note"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>ひとこと</div>
+        <p>Rank200を超えていれば、ほとんどのお題はすでにクリア扱いになっているはずです。残っているお題だけを片付けてください。</p>
+        <p>2026年1月に七段の報酬が追加されたと書く攻略サイトがあります（召喚石「蒼空の楔」）。<span class="unsure">要確認</span> ゲームの報酬一覧で確かめてください。</p>
+      </div>
+      <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
+        <p>特別訓練の画面で「初伝」が選べるようになったら、ステップ2へ。</p>
+      </div>
     </div>
-    <p>お題をこなすと、各属性のキャラや武器がもらえます。途中で「リミテッドキャラを1人選ぶ」場面があり、ラカム、カタリナ、オイゲン、ロゼッタ、イオ、闇フェリから1人だけ選べます。迷ったら、攻略サイト（神ゲー攻略）が勧めている<b>ロゼッタかイオ</b>で大丈夫です。</p>
-    <div class="box note"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>ひとこと</div>
-      <p>Rank200を超えていれば、ほとんどのお題はすでにクリア扱いになっているはずです。残っているお題だけを片付けてください。</p>
-      <p>2026年1月に七段の報酬が追加されたと書く攻略サイトがあります（召喚石「蒼空の楔」）。<span class="unsure">要確認</span> ゲームの報酬一覧で確かめてください。</p>
+  </details>
+
+  <details class="node" id="s2" data-n="2">
+    <summary><span class="num">2</span><span class="nt"><b>特別訓練の「初伝（八段）」を終わらせる</b><small>十天衆を1人仲間にする素材をもらう</small></span><span class="here">いまここ</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="node-body">
+      <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
+        <ol>
+          <li>初伝のお題を、得意属性から順に片付ける。</li>
+          <li>もらった報酬（素材）は、すぐ別のことに使わない。</li>
+        </ol>
+      </div>
+      <p>初伝では、<a class="t" href="#g-juten">十天衆</a>（とても強い10人のキャラ）を仲間にするための素材がもらえます。また、ここを終えると「<a class="t" href="#g-tensei">天星器</a>」を強くするためのクエスト（天星器強化の試練）が出てきて、その素材をこのクエストだけで集められるようになります。</p>
+      <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
+        <p>「中伝」が選べるようになったら、ステップ3へ。もらった素材で、得意属性の十天衆を1人仲間にできれば十分です。</p>
+      </div>
     </div>
-    <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
-      <p>特別訓練の画面で「初伝」が選べるようになったら、ステップ2へ。</p>
+  </details>
+
+  <details class="node" id="s3" data-n="3">
+    <summary><span class="num">3</span><span class="nt"><b>特別訓練の「中伝（九段）」を終わらせる</b><small>六竜武器とオメガウェポンをもらう</small></span><span class="here">いまここ</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="node-body">
+      <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
+        <ol>
+          <li>中伝のお題を片付ける。</li>
+          <li>もらった武器を、得意属性の<a class="t" href="#g-hensei">武器編成</a>に入れてみる。</li>
+        </ol>
+      </div>
+      <p>中伝では、各属性の強い武器（<a class="t" href="#g-rokuryu">六竜武器</a>や<a class="t" href="#g-omega">オメガウェポン</a>）がもらえます。どちらも「長く使える」武器です。</p>
+      <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
+        <p>中伝のお題を全部終えて報酬を受け取ると「上伝」が出てきます。上伝はすぐには終わらないので、先にステップ4～6を進めてかまいません。</p>
+      </div>
     </div>
+  </details>
+
+  </div>
+  <div class="phase" id="p2"><div class="phase-name">中級者<small>得意属性を1つ強くする</small></div>
+  <details class="node" id="s4" data-n="4">
+    <summary><span class="num">4</span><span class="nt"><b>得意属性を1つ決める</b><small>手持ちが多い属性を1つ選ぶ</small></span><span class="here">いまここ</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="node-body">
+      <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
+        <p>次の順に考えて、1つ選びます。</p>
+        <ol>
+          <li>もう<a class="t" href="#g-magna">マグナ武器</a>がたくさんそろっている属性はどれか。</li>
+          <li>強いSSRキャラ（特に十天衆）がいる属性はどれか。</li>
+          <li>迷ったら、遊んでいて好きなキャラがいる属性。</li>
+        </ol>
+      </div>
+      <p>どの属性を選んでも、ゲームの終わりまで通用します。「いちばん強い属性」を探すより、手持ちが多い属性を選ぶほうが早く強くなります。</p>
+      <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
+        <p>「この属性を強くする」と決めたら、ステップ5へ。</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="node" id="s5" data-n="5">
+    <summary><span class="num">5</span><span class="nt"><b>得意属性の「マグナ3」で武器を集める</b><small>マグナ3で武器を集め、召喚石をLv250に</small></span><span class="here">いまここ</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="node-body">
+      <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
+        <ol>
+          <li>得意属性の<a class="t" href="#g-magna3">マグナ3</a>の<a class="t" href="#g-multi">マルチバトル</a>に参加する（<a class="t" href="#g-kyuen">救援</a>で入るか、自分で<a class="t" href="#g-jihatsu">自発</a>する）。</li>
+          <li>出てくる武器を集める。目安は「攻撃が大きく上がる種類の武器を3～4本、それ以外の武器を2本ずつ」。</li>
+          <li>集まった武器を武器編成に入れて、強くなった分だけ次のマルチに挑む。</li>
+          <li>同じ属性の<a class="t" href="#g-magna">マグナ召喚石</a>を、Lv250まで強くする（マグナ3の素材で強くできます）。</li>
+        </ol>
+      </div>
+      <p>マグナ3は、復帰者向けの記事でも「初中級者がまず取り組むもの」とされています。ここで得意属性の編成がまとまると、中級者と呼べる強さになります。</p>
+      <div class="box note"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>ひとこと</div>
+        <p>自分だけで勝てなくても大丈夫です。救援で入って、少しでもダメージを与えれば報酬がもらえます。慣れたら自発に進みましょう。</p>
+      </div>
+      <p class="gos"><a class="go" href="multi.html#magna3"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>マグナ3の箱と出る物</a><a class="go" href="multi.html#magna2"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>マグナ3を始めるにはマグナ2</a></p>
+      <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
+        <p>上の目安の本数がそろい、マグナ召喚石がLv250になったら、ステップ6へ（並行して進めてもかまいません）。</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="node" id="s6" data-n="6">
+    <summary><span class="num">6</span><span class="nt"><b>「終末の神器」を作って4凸にする</b><small>どの属性にも入る強い武器を作る</small></span><span class="here">いまここ</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="node-body">
+      <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
+        <ol>
+          <li>まず倉庫を確かめる。特別訓練の報酬で、<a class="t" href="#g-totsu">4凸</a>の<a class="t" href="#g-shumatsu">終末の神器</a>がもらえていることがあります。</li>
+          <li>持っていなければ、得意属性に合わせて1本作る。作るのに使う「<a class="t" href="items.html#darkmat">ダークネス・マテリアル</a>」は、<a class="t" href="#g-lucifer">ルシファーN</a>（ダーク・ラプチャー）を倒すと手に入ります。</li>
+          <li>4凸まで強くする。</li>
+        </ol>
+      </div>
+      <p>終末の神器は、どの属性の編成にも入る「1本で大きく強くなる」武器です。作り方と強くする手順はとても長いので、ゲーム内の「武器の作成」画面と攻略サイトの「終末の神器」のページで、必要な素材を1つずつ確かめながら進めてください。</p>
+      <div class="box note"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>ひとこと</div>
+        <p>その先の5凸には、難しいマルチ「<a class="t" href="#g-lucifer">ルシファーHL</a>」で手に入る素材（<a class="t" href="items.html#onchou">福音の恩寵</a>）が要ります。いまは4凸で止めておき、5凸は<a href="#s12">ステップ12</a>で行います。</p>
+      </div>
+      <p class="gos"><a class="go" href="multi.html#lucin"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>ルシファーNの箱と出る物</a></p>
+      <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
+        <p>終末の神器が4凸になったら、ステップ7へ。</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="node" id="s7" data-n="7">
+    <summary><span class="num">7</span><span class="nt"><b>特別訓練の「上伝」で十賢者を仲間にする</b><small>上伝のお題で賢者を1人仲間にする</small></span><span class="here">いまここ</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="node-body">
+      <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
+        <ol>
+          <li>上伝のお題を片付ける。お題は「メインクエストを191章まで進める」「特定の<a class="t" href="#g-class4">クラス4のジョブ</a>を取る」「その属性のSSRキャラ1人の覚醒Lvを10にする」などです（属性によって少し違います）。</li>
+          <li>お題を1つの属性で全部終えるごとに、その属性の<a class="t" href="#g-kenja">十賢者</a>を仲間にする素材の半分がもらえます。</li>
+          <li>全属性で終えると「十賢者の加入お助けセット」を1つ選べます。</li>
+        </ol>
+      </div>
+      <p>上伝は2026年5月に追加された、いちばん新しい段です。すでにクリアしているお題は、選んだ時点でクリア扱いになります。</p>
+      <div class="box note"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>ひとこと</div>
+        <p>お助けセットでどの賢者を選ぶかは、攻略サイトによって意見が分かれています。迷ったら、<b>得意属性の賢者</b>を選んでください（このページの考えです）。</p>
+      </div>
+      <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
+        <p>得意属性の賢者が1人仲間になったら、ステップ8へ。</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="node" id="s8" data-n="8">
+    <summary><span class="num">8</span><span class="nt"><b>2つ目の属性に広げる</b><small>2つ目の属性もマグナ3から育てる</small></span><span class="here">いまここ</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="node-body">
+      <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
+        <ol>
+          <li>次に強くする属性を1つ決める（次の<a class="t" href="#g-kosenjo">古戦場</a>で有利になる属性を選ぶと、古戦場がぐっと楽になります）。</li>
+          <li>その属性で、ステップ5（マグナ3）からもう一度進める。</li>
+        </ol>
+      </div>
+      <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
+        <p>2つ目の属性のマグナ3の武器が集まり始めたら、ステップ9へ（2つ目の属性はこのあとも並行して育てます）。</p>
+      </div>
+    </div>
+  </details>
+
+  </div>
+  <div class="phase" id="p3"><div class="phase-name">中上級者<small>十天衆・賢者を最終まで、新しいマルチへ</small></div>
+  <details class="node" id="s9" data-n="9">
+    <summary><span class="num">9</span><span class="nt"><b>古戦場で、十天衆の素材と金剛晶を集める</b><small>戦貨ガチャ4箱と金剛晶を毎回取る</small></span><span class="here">いまここ</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="node-body">
+      <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
+        <ol>
+          <li>騎空団（プレイヤーのグループ）に入り、団の方針（勝てない日は走らない、など）を確かめる。</li>
+          <li>予選のあいだに「<a class="t" href="items.html#niku">肉</a>」（グラッジチャンク）を500～800個ためる。本戦で強い敵と戦うときに使います。</li>
+          <li>本戦では、フルオートで安定して勝てる難しさの敵を周回する。はじめは「<a class="t" href="#g-hell">EX+</a>」と「<a class="t" href="#g-hell">90HELL</a>」が目安です。</li>
+          <li>「<a class="t" href="#g-senka">戦貨ガチャ</a>」を4箱以上開ける。4箱で<a class="t" href="#g-tensei">天星器</a>を1本3凸でき、古戦場のたびに十天衆を1人ずつ仲間にしていけます。</li>
+          <li><a class="t" href="#g-kunsho">勲章</a>を275個集めて、<a class="t" href="items.html#kongo">金剛晶</a>と交換する。</li>
+        </ol>
+      </div>
+      <p>古戦場は年に6回ほどしかありません。毎回参加するだけで、ほかでは集めにくい素材がまとまって手に入ります。有利属性のマグナ編成を、ステップ5・8で育てておくと楽になります。</p>
+      <div class="box note"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>ひとこと</div>
+        <p>本戦3日目の「250HELL」で使う特別な肉（マリシャスクランプ）は、まだ勝てないので、ふつうの肉に替えてかまいません。救援は団の中だけに出します（団の外に出すと、団の点数が減るため）。</p>
+      </div>
+      <p class="gos"><a class="go" href="multi.html#kosenjo"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>古戦場のHELLと出る物</a></p>
+      <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
+        <p>1回の古戦場で「戦貨ガチャ4箱」と「金剛晶1つ」が取れたら、ステップ10へ。古戦場はこのあとも毎回、同じ目標で参加します。</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="node" id="s10" data-n="10">
+    <summary><span class="num">10</span><span class="nt"><b>得意属性の十天衆を「最終上限解放」する</b><small>天星器を集めて十天衆を最終まで</small></span><span class="here">いまここ</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="node-body">
+      <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
+        <ol>
+          <li>得意属性の<a class="t" href="#g-juten">十天衆</a>をLv80にし、出てくる<a class="t" href="#g-fate">フェイトエピソード</a>（天星器を持って1対1で戦う）をクリアする。</li>
+          <li>「<a class="t" href="#g-yorishiro">銀の依代</a>」という武器を4凸にする。</li>
+          <li>天星器を<a class="t" href="#g-element">エレメント化</a>（分解）して「<a class="t" href="items.html#kakera">天星の欠片</a>」を100個集める。</li>
+          <li>銀の依代から「黄金の依代」を作る（ここで<a class="t" href="items.html#hihi">ヒヒイロカネ</a>を1つ使います）。</li>
+          <li>黄金の依代から「純然たる○○の魂」を取り出し、最後のフェイトエピソードをクリアして、最終上限解放する。</li>
+        </ol>
+      </div>
+      <p>十天衆は、仲間にしてから最終上限解放まで、天星器を合わせて44本使います。古戦場（ステップ9）のたびに少しずつ集めることになるので、長い目で進めてください。ほかの素材（<a class="t" href="items.html#nijisei">虹星晶</a>など）は、特別訓練で集められます。</p>
+      <p class="gos"><a class="go" href="items.html#hihi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>ヒヒイロカネの出る所</a></p>
+      <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
+        <p>得意属性の十天衆が1人、最終上限解放できたら、ステップ11へ。2人目からは、古戦場に合わせて少しずつでかまいません。</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="node" id="s11" data-n="11">
+    <summary><span class="num">11</span><span class="nt"><b>賢者を「最終上限解放」する</b><small>サンドボックスで賢者を最終まで</small></span><span class="here">いまここ</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="node-body">
+      <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
+        <ol>
+          <li>ステップ7で仲間にした<a class="t" href="#g-kenja">賢者</a>の武器（<a class="t" href="#g-ishizue">新世界の礎</a>）を5凸にする。素材は「<a class="t" href="#g-sandbox">レプリカルド・サンドボックス</a>」で集めます。</li>
+          <li>強化の画面「<a class="t" href="#g-sandbox">至賢の領域</a>」を全部解放する。</li>
+          <li>エリアボス「ザ・ワールド」を出して（火・水・土・風のボスを倒すと出てきます）、フェイトエピソードを見る。</li>
+          <li>「<a class="t" href="items.html#sefira">セフィラ玉髄</a>」などを使って、最終上限解放する。</li>
+          <li>Lv100にし、ザ・ワールドを1回倒すと、4つ目のアビリティが取れる（金剛晶を1つ使います）。</li>
+        </ol>
+      </div>
+      <div class="box note"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>ひとこと</div>
+        <p>5凸に使う「<a class="t" href="items.html#ryusa">刻の流砂</a>」（3個）は出にくい素材で、レヴァンスやマグナ3のマルチから出ます。ステップ12と並行して、救援で少しずつ集めてください。</p>
+      </div>
+      <p class="gos"><a class="go" href="items.html#ryusa"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>刻の流砂の出る所</a></p>
+      <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
+        <p>得意属性の賢者が4つ目のアビリティまで取れたら、ステップ12へ。</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="node" id="s12" data-n="12">
+    <summary><span class="num">12</span><span class="nt"><b>「禁禍」「ルシファーHL」「レヴァンス」に挑む</b><small>新しいマルチに挑み、終末の神器を5凸</small></span><span class="here">いまここ</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="node-body">
+      <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
+        <ol>
+          <li>まず禁禍に、得意属性で救援から入って慣れる。</li>
+          <li>出た武器を武器編成に入れ、勝てるようになったら自発に進む。</li>
+          <li>編成が強くなったら<a class="t" href="#g-lucifer">ルシファーHL</a>に挑み、<a class="t" href="items.html#onchou">福音の恩寵</a>を手に入れて、終末の神器を5凸にする。5凸すると、3つ目のスキル（ペンデュラム）を付けられます。</li>
+          <li>ルシファーHLをクリアし、Rank200になったら、レヴァンスにも挑む。</li>
+        </ol>
+      </div>
+      <table>
+        <tr><th>名前</th><th>どんなものか</th></tr>
+        <tr><td>禁禍（きんか）</td><td>マグナ編成をさらに強くする武器が出るマルチ。メインクエスト新章の第4章をクリアしたあとの「禁禍現出」で始められます。自発には「<a class="t" href="items.html#anima">真なる属性のアニマ</a>」が5個いります。2026年7月から、6人で戦う禁禍も順に追加されています。</td></tr>
+        <tr><td>レヴァンス</td><td>中上級者向けのマルチ。武器を最後（<a class="t" href="#g-rebuild">リビルド</a>）まで育てると、ルシゼロや天元のような、もっと難しいマルチに挑めるようになります。Rank200以上で、ルシファーHLをクリアしていると挑めます。初めて行くと負けやすいので、救援から。</td></tr>
+        <tr><td>ルシファーHL</td><td>終末の神器を5凸する素材が出る、6人で戦うマルチ。Rank170以上で、ルシファーN を自発してクリアしていると挑めます。役割（弱体を消す、敵を遅くするなど）を分けて戦う、難しいマルチです。</td></tr>
+      </table>
+      <p>レヴァンスは、ルシファーHLのクリアが条件になっています（ゲームウィズの記事による）。そのため、禁禍とルシファーHLを先に進め、レヴァンスはそのあとにします。</p>
+      <div class="box note"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>ひとこと</div>
+        <p>福音の恩寵は、ルシファーHLを<b>1回目と5回目にクリアしたとき</b>、パーティの属性ごとに2個ずつもらえます。パーティのキャラを全員同じ属性にしないと、クリアに数えられません。救援で入ったクリアでも数えるかは、記事に書かれていませんでした。<span class="unsure">要確認</span></p>
+        <p>古戦場の勲章で、代わりの素材（終末のヴォロンテなど）と交換することもできますが、勲章はほかに大事な交換先（金剛晶など）があるので、攻略サイトでは勧められていません。</p>
+      </div>
+      <p class="gos"><a class="go" href="multi.html#kinka"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>禁禍</a><a class="go" href="multi.html#lucihl"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>ルシファーHL</a><a class="go" href="multi.html#revans"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>レヴァンス</a></p>
+      <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
+        <p>得意属性の禁禍かレヴァンスの武器が編成に入り、終末の神器が5凸になったら、ステップ13へ。</p>
+      </div>
+    </div>
+  </details>
+
+  </div>
+  <div class="phase" id="p4"><div class="phase-name">上級者の入口<small>ここから先は攻略サイトの個別のページで</small></div>
+  <details class="node" id="s13" data-n="13">
+    <summary><span class="num">13</span><span class="nt"><b>上級者の入口：ルシゼロ、終末の神器の超越、クラスVのジョブ</b><small>ルシゼロ、終末の神器の超越、クラスV</small></span><span class="here">いまここ</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="node-body">
+      <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
+        <ol>
+          <li>「ダークラプチャーゼロ」（<a class="t" href="#g-lucifer">ルシゼロ</a>）に、救援から挑む。クリアすると、<a class="t" href="#g-shumatsu">終末の神器</a>の「超越」をLv230より先まで進められるようになります。<span class="unsure">要確認</span></li>
+          <li>終末の神器を「<a class="t" href="#g-chouetsu">超越</a>」（Lv210より上）させる。素材の<a class="t" href="items.html#onchou">終末の暗晶</a>はルシファーHLで集めます。</li>
+          <li><a class="t" href="#g-class4">クラスVのジョブ</a>を取り、そのジョブの「<a class="t" href="#g-eiyu">英雄武器</a>」を集める。素材は試練系マルチで集めます。</li>
+        </ol>
+      </div>
+      <p>ここから先は上級者の内容です。必要な素材がとても多く、手順も長いので、このページでは入口だけを書いています。進めるときは、攻略サイトの個別のページで1つずつ確かめてください。</p>
+    </div>
+  </details>
+
+  </div>
   </div>
 
-  <div class="card step" id="s2">
-    <span class="step-no">STEP 2</span>
-    <h3>特別訓練の「初伝（八段）」を終わらせる</h3>
-    <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
-      <ol>
-        <li>初伝のお題を、得意属性から順に片付ける。</li>
-        <li>もらった報酬（素材）は、すぐ別のことに使わない。</li>
-      </ol>
-    </div>
-    <p>初伝では、<a class="t" href="#g-juten">十天衆</a>（とても強い10人のキャラ）を仲間にするための素材がもらえます。また、ここを終えると「<a class="t" href="#g-tensei">天星器</a>」を強くするためのクエスト（天星器強化の試練）が出てきて、その素材をこのクエストだけで集められるようになります。</p>
-    <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
-      <p>「中伝」が選べるようになったら、ステップ3へ。もらった素材で、得意属性の十天衆を1人仲間にできれば十分です。</p>
-    </div>
-  </div>
-
-  <div class="card step" id="s3">
-    <span class="step-no">STEP 3</span>
-    <h3>特別訓練の「中伝（九段）」を終わらせる</h3>
-    <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
-      <ol>
-        <li>中伝のお題を片付ける。</li>
-        <li>もらった武器を、得意属性の<a class="t" href="#g-hensei">武器編成</a>に入れてみる。</li>
-      </ol>
-    </div>
-    <p>中伝では、各属性の強い武器（<a class="t" href="#g-rokuryu">六竜武器</a>や<a class="t" href="#g-omega">オメガウェポン</a>）がもらえます。どちらも「長く使える」武器です。</p>
-    <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
-      <p>中伝のお題を全部終えて報酬を受け取ると「上伝」が出てきます。上伝はすぐには終わらないので、先にステップ4～6を進めてかまいません。</p>
-    </div>
-  </div>
-
-  <div class="card step" id="s4">
-    <span class="step-no">STEP 4</span>
-    <h3>得意属性を1つ決める</h3>
-    <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
-      <p>次の順に考えて、1つ選びます。</p>
-      <ol>
-        <li>もう<a class="t" href="#g-magna">マグナ武器</a>がたくさんそろっている属性はどれか。</li>
-        <li>強いSSRキャラ（特に十天衆）がいる属性はどれか。</li>
-        <li>迷ったら、遊んでいて好きなキャラがいる属性。</li>
-      </ol>
-    </div>
-    <p>どの属性を選んでも、ゲームの終わりまで通用します。「いちばん強い属性」を探すより、手持ちが多い属性を選ぶほうが早く強くなります。</p>
-    <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
-      <p>「この属性を強くする」と決めたら、ステップ5へ。</p>
-    </div>
-  </div>
-
-  <div class="card step" id="s5">
-    <span class="step-no">STEP 5</span>
-    <h3>得意属性の「マグナ3」で武器を集める</h3>
-    <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
-      <ol>
-        <li>得意属性の<a class="t" href="#g-magna3">マグナ3</a>の<a class="t" href="#g-multi">マルチバトル</a>に参加する（<a class="t" href="#g-kyuen">救援</a>で入るか、自分で<a class="t" href="#g-jihatsu">自発</a>する）。</li>
-        <li>出てくる武器を集める。目安は「攻撃が大きく上がる種類の武器を3～4本、それ以外の武器を2本ずつ」。</li>
-        <li>集まった武器を武器編成に入れて、強くなった分だけ次のマルチに挑む。</li>
-        <li>同じ属性の<a class="t" href="#g-magna">マグナ召喚石</a>を、Lv250まで強くする（マグナ3の素材で強くできます）。</li>
-      </ol>
-    </div>
-    <p>マグナ3は、復帰者向けの記事でも「初中級者がまず取り組むもの」とされています。ここで得意属性の編成がまとまると、中級者と呼べる強さになります。</p>
-    <div class="box note"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>ひとこと</div>
-      <p>自分だけで勝てなくても大丈夫です。救援で入って、少しでもダメージを与えれば報酬がもらえます。慣れたら自発に進みましょう。</p>
-    </div>
-    <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
-      <p>上の目安の本数がそろい、マグナ召喚石がLv250になったら、ステップ6へ（並行して進めてもかまいません）。</p>
-    </div>
-  </div>
-
-  <div class="card step" id="s6">
-    <span class="step-no">STEP 6</span>
-    <h3>「終末の神器」を作って4凸にする</h3>
-    <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
-      <ol>
-        <li>まず倉庫を確かめる。特別訓練の報酬で、<a class="t" href="#g-totsu">4凸</a>の<a class="t" href="#g-shumatsu">終末の神器</a>がもらえていることがあります。</li>
-        <li>持っていなければ、得意属性に合わせて1本作る。作るのに使う「ダークネス・マテリアル」は、<a class="t" href="#g-lucifer">ルシファーN</a>（ダーク・ラプチャー）を倒すと手に入ります。</li>
-        <li>4凸まで強くする。</li>
-      </ol>
-    </div>
-    <p>終末の神器は、どの属性の編成にも入る「1本で大きく強くなる」武器です。作り方と強くする手順はとても長いので、ゲーム内の「武器の作成」画面と攻略サイトの「終末の神器」のページで、必要な素材を1つずつ確かめながら進めてください。</p>
-    <div class="box note"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>ひとこと</div>
-      <p>その先の5凸には、難しいマルチ「<a class="t" href="#g-lucifer">ルシファーHL</a>」で手に入る素材（<a class="t" href="#g-onchou">福音の恩寵</a>）が要ります。いまは4凸で止めておき、5凸は<a href="#s12">ステップ12</a>で行います。</p>
-    </div>
-    <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
-      <p>終末の神器が4凸になったら、ステップ7へ。</p>
-    </div>
-  </div>
-
-  <div class="card step" id="s7">
-    <span class="step-no">STEP 7</span>
-    <h3>特別訓練の「上伝」で十賢者を仲間にする</h3>
-    <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
-      <ol>
-        <li>上伝のお題を片付ける。お題は「メインクエストを191章まで進める」「特定の<a class="t" href="#g-class4">クラス4のジョブ</a>を取る」「その属性のSSRキャラ1人の覚醒Lvを10にする」などです（属性によって少し違います）。</li>
-        <li>お題を1つの属性で全部終えるごとに、その属性の<a class="t" href="#g-kenja">十賢者</a>を仲間にする素材の半分がもらえます。</li>
-        <li>全属性で終えると「十賢者の加入お助けセット」を1つ選べます。</li>
-      </ol>
-    </div>
-    <p>上伝は2026年5月に追加された、いちばん新しい段です。すでにクリアしているお題は、選んだ時点でクリア扱いになります。</p>
-    <div class="box note"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>ひとこと</div>
-      <p>お助けセットでどの賢者を選ぶかは、攻略サイトによって意見が分かれています。迷ったら、<b>得意属性の賢者</b>を選んでください（このページの考えです）。</p>
-    </div>
-    <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
-      <p>得意属性の賢者が1人仲間になったら、ステップ8へ。</p>
-    </div>
-  </div>
-
-  <div class="card step" id="s8">
-    <span class="step-no">STEP 8</span>
-    <h3>2つ目の属性に広げる</h3>
-    <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
-      <ol>
-        <li>次に強くする属性を1つ決める（次の<a class="t" href="#g-kosenjo">古戦場</a>で有利になる属性を選ぶと、古戦場がぐっと楽になります）。</li>
-        <li>その属性で、ステップ5（マグナ3）からもう一度進める。</li>
-      </ol>
-    </div>
-    <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
-      <p>2つ目の属性のマグナ3の武器が集まり始めたら、ステップ9へ（2つ目の属性はこのあとも並行して育てます）。</p>
-    </div>
-  </div>
-
-  <div class="card step" id="s9">
-    <span class="step-no">STEP 9</span>
-    <h3>古戦場で、十天衆の素材と金剛晶を集める</h3>
-    <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
-      <ol>
-        <li>騎空団（プレイヤーのグループ）に入り、団の方針（勝てない日は走らない、など）を確かめる。</li>
-        <li>予選のあいだに「<a class="t" href="#g-niku">肉</a>」（グラッジチャンク）を500～800個ためる。本戦で強い敵と戦うときに使います。</li>
-        <li>本戦では、フルオートで安定して勝てる難しさの敵を周回する。はじめは「<a class="t" href="#g-hell">EX+</a>」と「<a class="t" href="#g-hell">90HELL</a>」が目安です。</li>
-        <li>「<a class="t" href="#g-senka">戦貨ガチャ</a>」を4箱以上開ける。4箱で<a class="t" href="#g-tensei">天星器</a>を1本3凸でき、古戦場のたびに十天衆を1人ずつ仲間にしていけます。</li>
-        <li><a class="t" href="#g-kunsho">勲章</a>を275個集めて、<a class="t" href="#g-kongo">金剛晶</a>と交換する。</li>
-      </ol>
-    </div>
-    <p>古戦場は年に6回ほどしかありません。毎回参加するだけで、ほかでは集めにくい素材がまとまって手に入ります。有利属性のマグナ編成を、ステップ5・8で育てておくと楽になります。</p>
-    <div class="box note"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>ひとこと</div>
-      <p>本戦3日目の「250HELL」で使う特別な肉（マリシャスクランプ）は、まだ勝てないので、ふつうの肉に替えてかまいません。救援は団の中だけに出します（団の外に出すと、団の点数が減るため）。</p>
-    </div>
-    <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
-      <p>1回の古戦場で「戦貨ガチャ4箱」と「金剛晶1つ」が取れたら、ステップ10へ。古戦場はこのあとも毎回、同じ目標で参加します。</p>
-    </div>
-  </div>
-
-  <div class="card step" id="s10">
-    <span class="step-no">STEP 10</span>
-    <h3>得意属性の十天衆を「最終上限解放」する</h3>
-    <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
-      <ol>
-        <li>得意属性の<a class="t" href="#g-juten">十天衆</a>をLv80にし、出てくる<a class="t" href="#g-fate">フェイトエピソード</a>（天星器を持って1対1で戦う）をクリアする。</li>
-        <li>「<a class="t" href="#g-yorishiro">銀の依代</a>」という武器を4凸にする。</li>
-        <li>天星器を<a class="t" href="#g-element">エレメント化</a>（分解）して「<a class="t" href="#g-kakera">天星の欠片</a>」を100個集める。</li>
-        <li>銀の依代から「黄金の依代」を作る（ここで<a class="t" href="#g-hihi">ヒヒイロカネ</a>を1つ使います）。</li>
-        <li>黄金の依代から「純然たる○○の魂」を取り出し、最後のフェイトエピソードをクリアして、最終上限解放する。</li>
-      </ol>
-    </div>
-    <p>十天衆は、仲間にしてから最終上限解放まで、天星器を合わせて44本使います。古戦場（ステップ9）のたびに少しずつ集めることになるので、長い目で進めてください。ほかの素材（<a class="t" href="#g-nijisei">虹星晶</a>など）は、特別訓練で集められます。</p>
-    <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
-      <p>得意属性の十天衆が1人、最終上限解放できたら、ステップ11へ。2人目からは、古戦場に合わせて少しずつでかまいません。</p>
-    </div>
-  </div>
-
-  <div class="card step" id="s11">
-    <span class="step-no">STEP 11</span>
-    <h3>賢者を「最終上限解放」する</h3>
-    <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
-      <ol>
-        <li>ステップ7で仲間にした<a class="t" href="#g-kenja">賢者</a>の武器（<a class="t" href="#g-ishizue">新世界の礎</a>）を5凸にする。素材は「<a class="t" href="#g-sandbox">レプリカルド・サンドボックス</a>」で集めます。</li>
-        <li>強化の画面「<a class="t" href="#g-sandbox">至賢の領域</a>」を全部解放する。</li>
-        <li>エリアボス「ザ・ワールド」を出して（火・水・土・風のボスを倒すと出てきます）、フェイトエピソードを見る。</li>
-        <li>「<a class="t" href="#g-sefira">セフィラ玉髄</a>」などを使って、最終上限解放する。</li>
-        <li>Lv100にし、ザ・ワールドを1回倒すと、4つ目のアビリティが取れる（金剛晶を1つ使います）。</li>
-      </ol>
-    </div>
-    <div class="box note"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>ひとこと</div>
-      <p>5凸に使う「<a class="t" href="#g-ryusa">刻の流砂</a>」（3個）は出にくい素材で、レヴァンスやマグナ3のマルチから出ます。ステップ12と並行して、救援で少しずつ集めてください。</p>
-    </div>
-    <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
-      <p>得意属性の賢者が4つ目のアビリティまで取れたら、ステップ12へ。</p>
-    </div>
-  </div>
-
-  <div class="card step" id="s12">
-    <span class="step-no">STEP 12</span>
-    <h3>「禁禍」「レヴァンス」「ルシファーHL」に挑む</h3>
-    <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
-      <ol>
-        <li>禁禍とレヴァンスは、得意属性で行きやすいほうから始める。どちらも、はじめは救援で入って慣れる。</li>
-        <li>出た武器を武器編成に入れ、勝てるようになったら自発に進む。</li>
-        <li>編成が強くなったら<a class="t" href="#g-lucifer">ルシファーHL</a>に挑み、<a class="t" href="#g-onchou">福音の恩寵</a>を手に入れて、終末の神器を5凸にする。5凸すると、3つ目のスキル（ペンデュラム）を付けられます。</li>
-      </ol>
-    </div>
-    <table>
-      <tr><th>名前</th><th>どんなものか</th></tr>
-      <tr><td>禁禍（きんか）</td><td>マグナ編成をさらに強くする武器が出るマルチ。メインクエスト新章の第4章をクリアしたあとの「禁禍現出」で始められます。自発には「<a class="t" href="#g-anima">真なる属性のアニマ</a>」が5個いります。2026年7月から、6人で戦う禁禍も順に追加されています。</td></tr>
-      <tr><td>レヴァンス</td><td>中上級者向けのマルチ。武器を最後（<a class="t" href="#g-rebuild">リビルド</a>）まで育てると、ルシゼロや天元のような、もっと難しいマルチに挑めるようになります。初めて行くと負けやすいので、救援から。</td></tr>
-      <tr><td>ルシファーHL</td><td>終末の神器を5凸する素材が出る、6人で戦うマルチ。Rank170以上で、ルシファーN を自発してクリアしていると挑めます。役割（弱体を消す、敵を遅くするなど）を分けて戦う、難しいマルチです。</td></tr>
-    </table>
-    <p>禁禍とレヴァンスのどちらを先にするかは、攻略サイトによって意見が分かれています。得意属性で武器がそろえやすいほうを選んでください。</p>
-    <div class="box note"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>ひとこと</div>
-      <p>福音の恩寵は、ルシファーHLを<b>1回目と5回目にクリアしたとき</b>、パーティの属性ごとに2個ずつもらえます。パーティのキャラを全員同じ属性にしないと、クリアに数えられません。救援で入ったクリアでも数えるかは、記事に書かれていませんでした。<span class="unsure">要確認</span></p>
-      <p>古戦場の勲章で、代わりの素材（終末のヴォロンテなど）と交換することもできますが、勲章はほかに大事な交換先（金剛晶など）があるので、攻略サイトでは勧められていません。</p>
-    </div>
-    <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
-      <p>得意属性の禁禍かレヴァンスの武器が編成に入り、終末の神器が5凸になったら、ステップ13へ。</p>
-    </div>
-  </div>
-
-  <div class="card step" id="s13">
-    <span class="step-no">STEP 13</span>
-    <h3>上級者の入口：ルシゼロ、終末の神器の超越、クラスVのジョブ</h3>
-    <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
-      <ol>
-        <li>「ダークラプチャーゼロ」（<a class="t" href="#g-lucifer">ルシゼロ</a>）に、救援から挑む。クリアすると、<a class="t" href="#g-shumatsu">終末の神器</a>の「超越」をLv230より先まで進められるようになります。<span class="unsure">要確認</span></li>
-        <li>終末の神器を「<a class="t" href="#g-chouetsu">超越</a>」（Lv210より上）させる。素材の<a class="t" href="#g-onchou">終末の暗晶</a>はルシファーHLで集めます。</li>
-        <li><a class="t" href="#g-class4">クラスVのジョブ</a>を取り、そのジョブの「<a class="t" href="#g-eiyu">英雄武器</a>」を集める。素材は試練系マルチで集めます。</li>
-      </ol>
-    </div>
-    <p>ここから先は上級者の内容です。必要な素材がとても多く、手順も長いので、このページでは入口だけを書いています。進めるときは、攻略サイトの個別のページで1つずつ確かめてください。</p>
-  </div>
-
-  <h2 id="later">いまはやらなくていいもの</h2>
+  <details class="more" id="later">
+    <summary><h2>いまはやらなくていいもの</h2><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
   <p>攻略サイトにはたくさん出てきますが、ステップ13まで終わるまでは気にしなくて大丈夫です。難しい順は、だいたい下の表の上から下です（易しい順）。</p>
   <div class="card later">
     <table>
@@ -380,8 +332,10 @@
       <tr><td>ヴェルサシア</td><td>いまいちばん難しいコンテンツ。</td></tr>
     </table>
   </div>
+  </details>
 
-  <h2 id="daily">毎日やること（少しだけ）</h2>
+  <details class="more" id="daily">
+    <summary><h2>毎日やること（少しだけ）</h2><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
   <p>日課は増やしすぎると続きません。この3つだけで十分です。</p>
   <div class="card">
     <ol class="rules">
@@ -391,20 +345,24 @@
     </ol>
     <p><a class="t" href="#g-kosenjo">古戦場</a>（1～2か月に1回ほどある大きなイベント）の期間は、日課より古戦場を優先します。参加して報酬をもらうだけでも素材がたくさん集まります。</p>
   </div>
+  </details>
 
-  <h2 id="dont">やってはいけないこと</h2>
+  <details class="more" id="dont">
+    <summary><h2>やってはいけないこと</h2><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
   <div class="card">
     <table>
       <tr><th>やらない</th><th>理由</th></tr>
-      <tr><td><a class="t" href="#g-hihi">ヒヒイロカネ</a>を軽い気持ちで使う</td><td>十天衆、終末の神器、ガチャ武器の強化など、使い道が大事なものばかりです。ステップ10（十天衆の最終）・12（終末の神器の5凸）で使う分を先に残しておきます。</td></tr>
-      <tr><td><a class="t" href="#g-damas">ダマスカス鋼</a>・<a class="t" href="#g-kongo">金剛晶</a>を手当たりしだいに使う</td><td>ダマスカス鋼は武器の、金剛晶は召喚石の、凸の代わりになる素材です。得意属性で長く使う物にだけ使います。</td></tr>
+      <tr><td><a class="t" href="items.html#hihi">ヒヒイロカネ</a>を軽い気持ちで使う</td><td>十天衆、終末の神器、ガチャ武器の強化など、使い道が大事なものばかりです。ステップ10（十天衆の最終）・12（終末の神器の5凸）で使う分を先に残しておきます。</td></tr>
+      <tr><td><a class="t" href="items.html#damas">ダマスカス鋼</a>・<a class="t" href="items.html#kongo">金剛晶</a>を手当たりしだいに使う</td><td>ダマスカス鋼は武器の、金剛晶は召喚石の、凸の代わりになる素材です。得意属性で長く使う物にだけ使います。</td></tr>
       <tr><td>ガチャで出た武器を、ほかの武器の強化素材にする</td><td>ガチャの武器は、のちにキャラの加入や編成に必要になることがあります。使わない物も倉庫に入れて残しておきます。</td></tr>
       <tr><td>フェスでないときにガチャを引く</td><td>SSRが出る確率が2倍になる期間（フェス）があります。ガチャを引くならその期間に。</td></tr>
       <tr><td>6属性を同時に育てる</td><td>素材が足りなくなります。<a href="#rules">3つの決まり</a>の2番を守ります。</td></tr>
     </table>
   </div>
+  </details>
 
-  <h2 id="rank">ランクについて</h2>
+  <details class="more" id="rank">
+    <summary><h2>ランクについて</h2><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
   <div class="card">
     <p>ランクは、決まった所まで上がると止まります（ランクキャップ）。専用のクエストをクリアすると、また上がるようになります。</p>
     <table>
@@ -415,8 +373,10 @@
     </table>
     <p>Rank230で「アビリティのダメージの上限が上がる」、Rank250で「得意武器の攻撃が上がる」などの強化（リミットボーナス）がもらえます。ランクは、上のステップを進めていれば自然に上がるので、ランク上げだけを目的に遊ぶ必要はありません。</p>
   </div>
+  </details>
 
-  <h2 id="glossary">用語の意味</h2>
+  <details class="more" id="glossary">
+    <summary><h2>用語の意味</h2><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
   <div class="card">
     <h3 class="gloss-group">基本の言葉</h3>
     <dl class="gloss">
@@ -485,32 +445,11 @@
       <dt id="g-lucifer">ルシファーN・ルシファーHL・ルシゼロ</dt>
       <dd>「ダーク・ラプチャー」というボスと戦うマルチ。ルシファーN（ふつう）では終末の神器を作る素材が、ルシファーHL（難しい）では5凸する素材が出る。「ルシゼロ」（ダーク・ラプチャー・ゼロ）はさらに難しい、上級者向けのもの。</dd>
     </dl>
-    <h3 class="gloss-group">素材・アイテム</h3>
-    <dl class="gloss">
-      <dt id="g-hihi">ヒヒイロカネ</dt>
-      <dd>とてもめずらしい素材。十天衆、終末の神器、ガチャ武器の強化などに使う。<small>略して「ヒヒ」。</small></dd>
-      <dt id="g-damas">ダマスカス鋼</dt>
-      <dd>武器の上限解放（凸）に、同じ武器の代わりとして使えるめずらしい素材。</dd>
-      <dt id="g-kongo">金剛晶（こんごうしょう）</dt>
-      <dd>召喚石の上限解放（凸）に、同じ召喚石の代わりとして使えるめずらしい素材。アーカルムの召喚石では、代わりに「燦煌の晶石」も使える。</dd>
-      <dt id="g-niku">肉（にく）</dt>
-      <dd>古戦場でEX+などを倒すと手に入る素材「グラッジチャンク」のこと。HELLを呼び出すのに使う。</dd>
-      <dt id="g-kakera">天星の欠片（てんせいのかけら）</dt>
-      <dd>天星器をエレメント化すると手に入る素材。黄金の依代を作るのに100個使う。</dd>
-      <dt id="g-nijisei">虹星晶（にじせいしょう）</dt>
-      <dd>十天衆の最終上限解放などに使う素材。特別訓練でも集められる。</dd>
-      <dt id="g-ryusa">刻の流砂（ときのりゅうさ）</dt>
-      <dd>出にくい素材。レヴァンスやマグナ3のマルチから出る。新世界の礎の5凸などに使う。</dd>
-      <dt id="g-sefira">セフィラ玉髄（ぎょくずい）</dt>
-      <dd>賢者の最終上限解放に、1人につき1個使う素材。</dd>
-      <dt id="g-anima">真なる属性のアニマ</dt>
-      <dd>禁禍のマルチを自発するときに、1回5個使う素材。</dd>
-      <dt id="g-onchou">福音の恩寵（ふくいんのおんちょう）・終末の暗晶（あんしょう）</dt>
-      <dd>どちらも終末の神器の5凸に使う素材。福音の恩寵は、ルシファーHLを1回目と5回目にクリアしたときにもらえる。終末の暗晶はルシファーHLで出るほか、3つ目のスキル（ペンデュラム）や超越にも使う。</dd>
-    </dl>
   </div>
+  </details>
 
-  <h2 id="sources">調べた資料</h2>
+  <details class="more" id="sources">
+    <summary><h2>調べた資料</h2><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
   <div class="card">
     <p>ネットの情報は古いものが多いので、2026年に更新された記事を中心に、記事どうしを見比べて書きました。それでも、ゲームの中身は変わることがあります。食い違ったら、ゲームの中の表示と<a href="https://granbluefantasy.com/ja/news/">公式のお知らせ</a>を正しいものとしてください。<span class="unsure">要確認</span>の印がある所は、記事によって書き方が違い、確かめきれなかった所です。</p>
     <ul class="src">
@@ -532,13 +471,16 @@
       <li><a href="https://www.famitsu.com/article/202512/62100">ファミ通.com「グラブル生放送発表まとめ」</a>（2025年12月29日）</li>
     </ul>
   </div>
+  </details>
+
 </main>
 <footer>
   <span>非公式のファンメイドのページです。ゲームの権利は Cygames に帰属します。</span>
-  <button type="button" id="ver">v1.2</button>
+  <button type="button" id="ver">v2.0</button>
 </footer>
 <a class="totop" href="#top" aria-label="いちばん上へ"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
-<script src="version-history.js?v=1.2"></script>
+<script src="version-history.js?v=2.0"></script>
 <script>VersionHistory.attach(document.getElementById('ver'), 'version.json');</script>
+<script src="guide.js?v=2.0"></script>
 </body>
 </html>

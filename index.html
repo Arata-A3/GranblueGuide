@@ -66,6 +66,9 @@
   th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom: 1px solid var(--line); }
   th { min-width: 4.5em; }
   td, th { overflow-wrap: anywhere; }
+  .gloss-group { margin: 26px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--main); }
+  .gloss-group:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+  dl.gloss { margin: 0; }
   dl.gloss dt { font-weight: 700; margin-top: 14px; }
   dl.gloss dt:target { background: var(--warn-soft); border-radius: 6px; padding: 0 6px; }
   dl.gloss dd { margin: 2px 0 0 0; color: var(--text); }
@@ -202,7 +205,7 @@
     <h3>得意属性の「マグナ3」で武器を集める</h3>
     <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
       <ol>
-        <li>得意属性の<a class="t" href="#g-magna3">マグナ3</a>のマルチバトルに参加する（<a class="t" href="#g-kyuen">救援</a>で入るか、自分で<a class="t" href="#g-jihatsu">自発</a>する）。</li>
+        <li>得意属性の<a class="t" href="#g-magna3">マグナ3</a>の<a class="t" href="#g-multi">マルチバトル</a>に参加する（<a class="t" href="#g-kyuen">救援</a>で入るか、自分で<a class="t" href="#g-jihatsu">自発</a>する）。</li>
         <li>出てくる武器を集める。目安は「攻撃が大きく上がる種類の武器を3～4本、それ以外の武器を2本ずつ」。</li>
         <li>集まった武器を武器編成に入れて、強くなった分だけ次のマルチに挑む。</li>
         <li>同じ属性の<a class="t" href="#g-magna">マグナ召喚石</a>を、Lv250まで強くする（マグナ3の素材で強くできます）。</li>
@@ -219,16 +222,20 @@
 
   <div class="card step" id="s6">
     <span class="step-no">STEP 6</span>
-    <h3>「終末の神器」を作って強くする</h3>
+    <h3>「終末の神器」を作って4凸にする</h3>
     <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
       <ol>
-        <li>得意属性に合わせて、<a class="t" href="#g-shumatsu">終末の神器</a>を1本作る（特別訓練で4凸のものがもらえることもあります）。</li>
-        <li>5凸まで強くし、3つ目のスキルを付ける。</li>
+        <li>まず倉庫を確かめる。特別訓練の報酬で、<a class="t" href="#g-totsu">4凸</a>の<a class="t" href="#g-shumatsu">終末の神器</a>がもらえていることがあります。</li>
+        <li>持っていなければ、得意属性に合わせて1本作る。作るのに使う「ダークネス・マテリアル」は、<a class="t" href="#g-lucifer">ルシファーN</a>（ダーク・ラプチャー）を倒すと手に入ります。</li>
+        <li>4凸まで強くする。</li>
       </ol>
     </div>
     <p>終末の神器は、どの属性の編成にも入る「1本で大きく強くなる」武器です。作り方と強くする手順はとても長いので、ゲーム内の「武器の作成」画面と攻略サイトの「終末の神器」のページで、必要な素材を1つずつ確かめながら進めてください。</p>
+    <div class="box note"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>ひとこと</div>
+      <p>その先の5凸には、難しいマルチ「<a class="t" href="#g-lucifer">ルシファーHL</a>」で手に入る素材（<a class="t" href="#g-onchou">福音の恩寵</a>）が要ります。いまは4凸で止めておき、5凸は<a href="#s12">ステップ12</a>で行います。</p>
+    </div>
     <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
-      <p>終末の神器が5凸になったら、ステップ7へ。</p>
+      <p>終末の神器が4凸になったら、ステップ7へ。</p>
     </div>
   </div>
 
@@ -271,10 +278,10 @@
     <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
       <ol>
         <li>騎空団（プレイヤーのグループ）に入り、団の方針（勝てない日は走らない、など）を確かめる。</li>
-        <li>予選のあいだに「肉」（グラッジチャンク）を500～800個ためる。本戦で強い敵と戦うときに使います。</li>
-        <li>本戦では、フルオートで安定して勝てる難しさの敵を周回する。はじめは「EX+」と「90HELL」が目安です。</li>
-        <li>「戦貨ガチャ」を4箱以上開ける。4箱で<a class="t" href="#g-tensei">天星器</a>を1本3凸でき、古戦場のたびに十天衆を1人ずつ仲間にしていけます。</li>
-        <li>勲章を275個集めて、<a class="t" href="#g-kongo">金剛晶</a>と交換する。</li>
+        <li>予選のあいだに「<a class="t" href="#g-niku">肉</a>」（グラッジチャンク）を500～800個ためる。本戦で強い敵と戦うときに使います。</li>
+        <li>本戦では、フルオートで安定して勝てる難しさの敵を周回する。はじめは「<a class="t" href="#g-hell">EX+</a>」と「<a class="t" href="#g-hell">90HELL</a>」が目安です。</li>
+        <li>「<a class="t" href="#g-senka">戦貨ガチャ</a>」を4箱以上開ける。4箱で<a class="t" href="#g-tensei">天星器</a>を1本3凸でき、古戦場のたびに十天衆を1人ずつ仲間にしていけます。</li>
+        <li><a class="t" href="#g-kunsho">勲章</a>を275個集めて、<a class="t" href="#g-kongo">金剛晶</a>と交換する。</li>
       </ol>
     </div>
     <p>古戦場は年に6回ほどしかありません。毎回参加するだけで、ほかでは集めにくい素材がまとまって手に入ります。有利属性のマグナ編成を、ステップ5・8で育てておくと楽になります。</p>
@@ -291,14 +298,14 @@
     <h3>得意属性の十天衆を「最終上限解放」する</h3>
     <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
       <ol>
-        <li>得意属性の<a class="t" href="#g-juten">十天衆</a>をLv80にし、出てくるフェイトエピソード（天星器を持って1対1で戦う）をクリアする。</li>
-        <li>「銀の依代」という武器を4凸にする。</li>
-        <li>天星器をエレメント化（分解）して「天星の欠片」を100個集める。</li>
+        <li>得意属性の<a class="t" href="#g-juten">十天衆</a>をLv80にし、出てくる<a class="t" href="#g-fate">フェイトエピソード</a>（天星器を持って1対1で戦う）をクリアする。</li>
+        <li>「<a class="t" href="#g-yorishiro">銀の依代</a>」という武器を4凸にする。</li>
+        <li>天星器を<a class="t" href="#g-element">エレメント化</a>（分解）して「<a class="t" href="#g-kakera">天星の欠片</a>」を100個集める。</li>
         <li>銀の依代から「黄金の依代」を作る（ここで<a class="t" href="#g-hihi">ヒヒイロカネ</a>を1つ使います）。</li>
         <li>黄金の依代から「純然たる○○の魂」を取り出し、最後のフェイトエピソードをクリアして、最終上限解放する。</li>
       </ol>
     </div>
-    <p>十天衆は、仲間にしてから最終上限解放まで、天星器を合わせて44本使います。古戦場（ステップ9）のたびに少しずつ集めることになるので、長い目で進めてください。ほかの素材（虹星晶など）は、特別訓練で集められます。</p>
+    <p>十天衆は、仲間にしてから最終上限解放まで、天星器を合わせて44本使います。古戦場（ステップ9）のたびに少しずつ集めることになるので、長い目で進めてください。ほかの素材（<a class="t" href="#g-nijisei">虹星晶</a>など）は、特別訓練で集められます。</p>
     <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
       <p>得意属性の十天衆が1人、最終上限解放できたら、ステップ11へ。2人目からは、古戦場に合わせて少しずつでかまいません。</p>
     </div>
@@ -309,15 +316,15 @@
     <h3>賢者を「最終上限解放」する</h3>
     <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
       <ol>
-        <li>ステップ7で仲間にした<a class="t" href="#g-kenja">賢者</a>の武器（新世界の礎）を5凸にする。素材は「レプリカルド・サンドボックス」で集めます。</li>
-        <li>強化の画面「至賢の領域」を全部解放する。</li>
+        <li>ステップ7で仲間にした<a class="t" href="#g-kenja">賢者</a>の武器（<a class="t" href="#g-ishizue">新世界の礎</a>）を5凸にする。素材は「<a class="t" href="#g-sandbox">レプリカルド・サンドボックス</a>」で集めます。</li>
+        <li>強化の画面「<a class="t" href="#g-sandbox">至賢の領域</a>」を全部解放する。</li>
         <li>エリアボス「ザ・ワールド」を出して（火・水・土・風のボスを倒すと出てきます）、フェイトエピソードを見る。</li>
-        <li>「セフィラ玉髄」などを使って、最終上限解放する。</li>
+        <li>「<a class="t" href="#g-sefira">セフィラ玉髄</a>」などを使って、最終上限解放する。</li>
         <li>Lv100にし、ザ・ワールドを1回倒すと、4つ目のアビリティが取れる（金剛晶を1つ使います）。</li>
       </ol>
     </div>
     <div class="box note"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>ひとこと</div>
-      <p>5凸に使う「刻の流砂」（3個）は出にくい素材で、レヴァンスやマグナ3のマルチから出ます。ステップ12と並行して、救援で少しずつ集めてください。</p>
+      <p>5凸に使う「<a class="t" href="#g-ryusa">刻の流砂</a>」（3個）は出にくい素材で、レヴァンスやマグナ3のマルチから出ます。ステップ12と並行して、救援で少しずつ集めてください。</p>
     </div>
     <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
       <p>得意属性の賢者が4つ目のアビリティまで取れたら、ステップ12へ。</p>
@@ -326,21 +333,27 @@
 
   <div class="card step" id="s12">
     <span class="step-no">STEP 12</span>
-    <h3>「禁禍」と「レヴァンス」に挑む（どちらからでもよい）</h3>
+    <h3>「禁禍」「レヴァンス」「ルシファーHL」に挑む</h3>
     <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
       <ol>
-        <li>得意属性で、行きやすいほうから始める。どちらも、はじめは救援で入って慣れる。</li>
+        <li>禁禍とレヴァンスは、得意属性で行きやすいほうから始める。どちらも、はじめは救援で入って慣れる。</li>
         <li>出た武器を武器編成に入れ、勝てるようになったら自発に進む。</li>
+        <li>編成が強くなったら<a class="t" href="#g-lucifer">ルシファーHL</a>に挑み、<a class="t" href="#g-onchou">福音の恩寵</a>を手に入れて、終末の神器を5凸にする。5凸すると、3つ目のスキル（ペンデュラム）を付けられます。</li>
       </ol>
     </div>
     <table>
       <tr><th>名前</th><th>どんなものか</th></tr>
-      <tr><td>禁禍（きんか）</td><td>マグナ編成をさらに強くする武器が出るマルチ。メインクエスト新章の第4章をクリアしたあとの「禁禍現出」で始められます。自発には「真なる属性のアニマ」が5個いります。2026年7月から、6人で戦う禁禍も順に追加されています。</td></tr>
-      <tr><td>レヴァンス</td><td>中上級者向けのマルチ。武器を最後（リビルド）まで育てると、ルシゼロや天元のような、もっと難しいマルチに挑めるようになります。初めて行くと負けやすいので、救援から。</td></tr>
+      <tr><td>禁禍（きんか）</td><td>マグナ編成をさらに強くする武器が出るマルチ。メインクエスト新章の第4章をクリアしたあとの「禁禍現出」で始められます。自発には「<a class="t" href="#g-anima">真なる属性のアニマ</a>」が5個いります。2026年7月から、6人で戦う禁禍も順に追加されています。</td></tr>
+      <tr><td>レヴァンス</td><td>中上級者向けのマルチ。武器を最後（<a class="t" href="#g-rebuild">リビルド</a>）まで育てると、ルシゼロや天元のような、もっと難しいマルチに挑めるようになります。初めて行くと負けやすいので、救援から。</td></tr>
+      <tr><td>ルシファーHL</td><td>終末の神器を5凸する素材が出る、6人で戦うマルチ。Rank170以上で、ルシファーN を自発してクリアしていると挑めます。役割（弱体を消す、敵を遅くするなど）を分けて戦う、難しいマルチです。</td></tr>
     </table>
-    <p>どちらを先にするかは、攻略サイトによって意見が分かれています。得意属性で武器がそろえやすいほうを選んでください。</p>
+    <p>禁禍とレヴァンスのどちらを先にするかは、攻略サイトによって意見が分かれています。得意属性で武器がそろえやすいほうを選んでください。</p>
+    <div class="box note"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>ひとこと</div>
+      <p>福音の恩寵は、ルシファーHLを<b>1回目と5回目にクリアしたとき</b>、パーティの属性ごとに2個ずつもらえます。パーティのキャラを全員同じ属性にしないと、クリアに数えられません。救援で入ったクリアでも数えるかは、記事に書かれていませんでした。<span class="unsure">要確認</span></p>
+      <p>古戦場の勲章で、代わりの素材（終末のヴォロンテなど）と交換することもできますが、勲章はほかに大事な交換先（金剛晶など）があるので、攻略サイトでは勧められていません。</p>
+    </div>
     <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
-      <p>得意属性の禁禍かレヴァンスの武器が編成に入り、自発で勝てるようになったら、ステップ13へ。</p>
+      <p>得意属性の禁禍かレヴァンスの武器が編成に入り、終末の神器が5凸になったら、ステップ13へ。</p>
     </div>
   </div>
 
@@ -349,9 +362,9 @@
     <h3>上級者の入口：ルシゼロ、終末の神器の超越、クラスVのジョブ</h3>
     <div class="box do"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>やること</div>
       <ol>
-        <li>「ダークラプチャーゼロ」（ルシゼロ）に、救援から挑む。クリアすると、<a class="t" href="#g-shumatsu">終末の神器</a>の「超越」をLv230より先まで進められるようになります。<span class="unsure">要確認</span></li>
-        <li>終末の神器を「超越」（Lv210より上）させる。</li>
-        <li><a class="t" href="#g-class4">クラスVのジョブ</a>を取り、そのジョブの「英雄武器」を集める。素材は試練系マルチで集めます。</li>
+        <li>「ダークラプチャーゼロ」（<a class="t" href="#g-lucifer">ルシゼロ</a>）に、救援から挑む。クリアすると、<a class="t" href="#g-shumatsu">終末の神器</a>の「超越」をLv230より先まで進められるようになります。<span class="unsure">要確認</span></li>
+        <li>終末の神器を「<a class="t" href="#g-chouetsu">超越</a>」（Lv210より上）させる。素材の<a class="t" href="#g-onchou">終末の暗晶</a>はルシファーHLで集めます。</li>
+        <li><a class="t" href="#g-class4">クラスVのジョブ</a>を取り、そのジョブの「<a class="t" href="#g-eiyu">英雄武器</a>」を集める。素材は試練系マルチで集めます。</li>
       </ol>
     </div>
     <p>ここから先は上級者の内容です。必要な素材がとても多く、手順も長いので、このページでは入口だけを書いています。進めるときは、攻略サイトの個別のページで1つずつ確かめてください。</p>
@@ -383,7 +396,7 @@
   <div class="card">
     <table>
       <tr><th>やらない</th><th>理由</th></tr>
-      <tr><td><a class="t" href="#g-hihi">ヒヒイロカネ</a>を軽い気持ちで使う</td><td>十天衆、終末の神器、ガチャ武器の強化など、使い道が大事なものばかりです。ステップ2・6で使う分を先に残しておきます。</td></tr>
+      <tr><td><a class="t" href="#g-hihi">ヒヒイロカネ</a>を軽い気持ちで使う</td><td>十天衆、終末の神器、ガチャ武器の強化など、使い道が大事なものばかりです。ステップ10（十天衆の最終）・12（終末の神器の5凸）で使う分を先に残しておきます。</td></tr>
       <tr><td><a class="t" href="#g-damas">ダマスカス鋼</a>・<a class="t" href="#g-kongo">金剛晶</a>を手当たりしだいに使う</td><td>ダマスカス鋼は武器の、金剛晶は召喚石の、凸の代わりになる素材です。得意属性で長く使う物にだけ使います。</td></tr>
       <tr><td>ガチャで出た武器を、ほかの武器の強化素材にする</td><td>ガチャの武器は、のちにキャラの加入や編成に必要になることがあります。使わない物も倉庫に入れて残しておきます。</td></tr>
       <tr><td>フェスでないときにガチャを引く</td><td>SSRが出る確率が2倍になる期間（フェス）があります。ガチャを引くならその期間に。</td></tr>
@@ -405,6 +418,7 @@
 
   <h2 id="glossary">用語の意味</h2>
   <div class="card">
+    <h3 class="gloss-group">基本の言葉</h3>
     <dl class="gloss">
       <dt id="g-tokkun">シェロカルテの特別訓練</dt>
       <dd>お題をこなすと武器やキャラがもらえる、初心者～中級者向けの道しるべ。初段～七段、初伝、中伝、上伝の順に進む。メインクエスト8章のクリアで出てくる。</dd>
@@ -420,12 +434,19 @@
       <dd>自分でマルチバトルを始めること。始めた人には報酬が多めに出る。</dd>
       <dt id="g-kyuen">救援（きゅうえん）</dt>
       <dd>ほかの人が始めたマルチバトルに途中から入ること。弱くても参加しやすい。</dd>
+      <dt id="g-fate">フェイトエピソード</dt>
+      <dd>キャラごとの短いストーリー。キャラのLvを上げるなどの条件を満たすと見られる。中にバトルがあるものもある。</dd>
+      <dt id="g-element">エレメント化</dt>
+      <dd>要らない武器や召喚石を分解して、強化の素材（エレメント）に変えること。元には戻せない。</dd>
+      <dt id="g-chouetsu">超越（ちょうえつ）・限界超越</dt>
+      <dd>最終上限解放のさらに先の強化。一部のキャラや武器で、もっと上のLvまで強くできる。とても多くの素材がいる。</dd>
+      <dt id="g-class4">クラス4・クラス5（ジョブ）</dt>
+      <dd>主人公のジョブの段階。数字が大きいほど新しくて強い。</dd>
+    </dl>
+    <h3 class="gloss-group">キャラ・武器</h3>
+    <dl class="gloss">
       <dt id="g-magna">マグナ武器・マグナ召喚石</dt>
       <dd>無料で集められる、属性ごとの基本の武器と召喚石。マグナ召喚石を「メイン」にして、マグナ武器をたくさん並べる組み方を「マグナ編成」と呼ぶ。</dd>
-      <dt id="g-magna3">マグナ3</dt>
-      <dd>2024年に追加された、マグナ武器のいちばん新しい段階のマルチバトル。初中級者向け。マグナ召喚石をLv250まで強くできる。</dd>
-      <dt id="g-shumatsu">終末の神器（しゅうまつのじんぎ）</dt>
-      <dd>どの属性の編成にも入る、作るのが大変だが大きく強くなる武器。「終末武器」とも呼ぶ。</dd>
       <dt id="g-juten">十天衆（じってんしゅう）</dt>
       <dd>とても強い10人のSSRキャラ。仲間にするにはたくさんの素材がいるが、特別訓練の初伝で素材がもらえる。</dd>
       <dt id="g-kenja">十賢者（じゅうけんじゃ）・賢者</dt>
@@ -436,16 +457,56 @@
       <dd>六竜というボスから出る武器の仲間。特別訓練の中伝でもらえる。</dd>
       <dt id="g-omega">オメガウェポン</dt>
       <dd>好きなスキルを付けられる、作って育てる武器。特別訓練の中伝で3凸のものがもらえる。</dd>
-      <dt id="g-class4">クラス4・クラス5（ジョブ）</dt>
-      <dd>主人公のジョブの段階。数字が大きいほど新しくて強い。</dd>
+      <dt id="g-shumatsu">終末の神器（しゅうまつのじんぎ）</dt>
+      <dd>どの属性の編成にも入る、作るのが大変だが大きく強くなる武器。「終末武器」とも呼ぶ。</dd>
+      <dt id="g-yorishiro">銀の依代（よりしろ）・黄金の依代</dt>
+      <dd>十天衆の最終上限解放のために作る武器。銀の依代を4凸してから、ショップで黄金の依代に作り替える。</dd>
+      <dt id="g-ishizue">新世界の礎（いしずえ）</dt>
+      <dd>賢者1人ごとに対応する武器。5凸すると、その賢者の最終上限解放に進める。</dd>
+      <dt id="g-rebuild">リビルド</dt>
+      <dd>レヴァンスで手に入る武器を、最後の段階まで育てること。育てきった武器は上級者向けのマルチでも使える。</dd>
+      <dt id="g-eiyu">英雄武器</dt>
+      <dd>クラスVのジョブごとに用意された武器。</dd>
+    </dl>
+    <h3 class="gloss-group">コンテンツ（マルチ・イベント）</h3>
+    <dl class="gloss">
+      <dt id="g-magna3">マグナ3</dt>
+      <dd>2024年に追加された、マグナ武器のいちばん新しい段階のマルチバトル。初中級者向け。マグナ召喚石をLv250まで強くできる。</dd>
       <dt id="g-kosenjo">古戦場（こせんじょう）</dt>
       <dd>「星の古戦場」。1～2か月に1回ほど開かれる、騎空団（プレイヤーのグループ）どうしで競う大きなイベント。毎回、有利な属性が決まっている。</dd>
+      <dt id="g-hell">EX+・HELL（ヘル）</dt>
+      <dd>古戦場で戦う敵の難しさ。EX+は肉を集めるための敵。HELLは肉を使って呼び出す強い敵で、「90HELL」「100HELL」のように数字が大きいほど強い。</dd>
+      <dt id="g-senka">戦貨（せんか）ガチャ</dt>
+      <dd>古戦場などのイベントで集めた「戦貨」で引く、そのイベントだけのガチャ。1箱の中身を全部引くと次の箱に進める。天星器を作る素材や、めずらしい素材が入っている。お金はかからない。</dd>
+      <dt id="g-kunsho">勲章（くんしょう）</dt>
+      <dd>古戦場の成績（自分の貢献度や、団が本戦に出たか）に応じてもらえるメダル。金剛晶などのめずらしい素材と交換できる。</dd>
+      <dt id="g-sandbox">レプリカルド・サンドボックス・ザ・ワールド・至賢の領域</dt>
+      <dd>「レプリカルド・サンドボックス」は、エリアを進みながら敵を倒して、賢者を強くする素材を集めるコンテンツ。「ザ・ワールド」はそこに出るボスの1体。「至賢（しけん）の領域」は、集めた素材で賢者の力を強くする画面。</dd>
+      <dt id="g-lucifer">ルシファーN・ルシファーHL・ルシゼロ</dt>
+      <dd>「ダーク・ラプチャー」というボスと戦うマルチ。ルシファーN（ふつう）では終末の神器を作る素材が、ルシファーHL（難しい）では5凸する素材が出る。「ルシゼロ」（ダーク・ラプチャー・ゼロ）はさらに難しい、上級者向けのもの。</dd>
+    </dl>
+    <h3 class="gloss-group">素材・アイテム</h3>
+    <dl class="gloss">
       <dt id="g-hihi">ヒヒイロカネ</dt>
       <dd>とてもめずらしい素材。十天衆、終末の神器、ガチャ武器の強化などに使う。<small>略して「ヒヒ」。</small></dd>
       <dt id="g-damas">ダマスカス鋼</dt>
       <dd>武器の上限解放（凸）に、同じ武器の代わりとして使えるめずらしい素材。</dd>
       <dt id="g-kongo">金剛晶（こんごうしょう）</dt>
       <dd>召喚石の上限解放（凸）に、同じ召喚石の代わりとして使えるめずらしい素材。アーカルムの召喚石では、代わりに「燦煌の晶石」も使える。</dd>
+      <dt id="g-niku">肉（にく）</dt>
+      <dd>古戦場でEX+などを倒すと手に入る素材「グラッジチャンク」のこと。HELLを呼び出すのに使う。</dd>
+      <dt id="g-kakera">天星の欠片（てんせいのかけら）</dt>
+      <dd>天星器をエレメント化すると手に入る素材。黄金の依代を作るのに100個使う。</dd>
+      <dt id="g-nijisei">虹星晶（にじせいしょう）</dt>
+      <dd>十天衆の最終上限解放などに使う素材。特別訓練でも集められる。</dd>
+      <dt id="g-ryusa">刻の流砂（ときのりゅうさ）</dt>
+      <dd>出にくい素材。レヴァンスやマグナ3のマルチから出る。新世界の礎の5凸などに使う。</dd>
+      <dt id="g-sefira">セフィラ玉髄（ぎょくずい）</dt>
+      <dd>賢者の最終上限解放に、1人につき1個使う素材。</dd>
+      <dt id="g-anima">真なる属性のアニマ</dt>
+      <dd>禁禍のマルチを自発するときに、1回5個使う素材。</dd>
+      <dt id="g-onchou">福音の恩寵（ふくいんのおんちょう）・終末の暗晶（あんしょう）</dt>
+      <dd>どちらも終末の神器の5凸に使う素材。福音の恩寵は、ルシファーHLを1回目と5回目にクリアしたときにもらえる。終末の暗晶はルシファーHLで出るほか、3つ目のスキル（ペンデュラム）や超越にも使う。</dd>
     </dl>
   </div>
 
@@ -464,16 +525,20 @@
       <li><a href="https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/%E3%82%A2%E3%83%BC%E3%82%AB%E3%83%AB%E3%83%A0%E3%81%AE%E8%BB%A2%E4%B8%96/%E5%8D%81%E8%B3%A2%E8%80%85%E3%81%AE%E6%9C%80%E7%B5%82%E4%B8%8A%E9%99%90%E8%A7%A3%E6%94%BE.html">神ゲー攻略「十賢者の最終上限解放」</a>（2026年10月22日更新）</li>
       <li><a href="https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/page/395861687942566258.html">神ゲー攻略「今からグラブルを始める人のやることは？」</a>（2025年11月13日更新）</li>
       <li><a href="https://xn--bck3aza1a2if6kra4ee0hf.gamewith.jp/article/show/46584">ゲームウィズ「マルチバトル一覧｜高難易度HL攻略」</a>（2026年11月29日更新）</li>
+      <li><a href="https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/%E6%AD%A6%E5%99%A8/index-%E7%B5%82%E6%9C%AB%E3%81%AE%E7%A5%9E%E5%99%A8.html">神ゲー攻略「終末武器5凸の作成優先度とおすすめスキル」</a>（2025年10月21日更新）</li>
+      <li><a href="https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88/%E3%83%9E%E3%83%AB%E3%83%81%E3%83%90%E3%83%88%E3%83%AB/%E3%83%80%E3%83%BC%E3%82%AF%E3%83%BB%E3%83%A9%E3%83%97%E3%83%81%E3%83%A3%E3%83%BCHL.html">神ゲー攻略「ダーク・ラプチャーHL（ルシファーHL）攻略」</a>（2025年5月21日更新）</li>
+      <li><a href="https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0/%E7%A6%8F%E9%9F%B3%E3%81%AE%E6%81%A9%E5%AF%B5.html">神ゲー攻略「福音の恩寵の入手方法と使い道」</a>（2022年2月3日更新）</li>
+      <li><a href="https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0/%E7%B5%82%E6%9C%AB%E3%81%AE%E6%9A%97%E6%99%B6.html">神ゲー攻略「終末の暗晶の入手方法と使い道」</a>（2025年10月9日更新）</li>
       <li><a href="https://www.famitsu.com/article/202512/62100">ファミ通.com「グラブル生放送発表まとめ」</a>（2025年12月29日）</li>
     </ul>
   </div>
 </main>
 <footer>
   <span>非公式のファンメイドのページです。ゲームの権利は Cygames に帰属します。</span>
-  <button type="button" id="ver">v1.1</button>
+  <button type="button" id="ver">v1.2</button>
 </footer>
 <a class="totop" href="#top" aria-label="いちばん上へ"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
-<script src="version-history.js?v=1.1"></script>
+<script src="version-history.js?v=1.2"></script>
 <script>VersionHistory.attach(document.getElementById('ver'), 'version.json');</script>
 </body>
 </html>

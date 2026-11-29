@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マルチ一覧｜グラブル次の一歩ガイド</title>
+<meta name="description" content="グラブルの初心者～中級者向けマルチバトルの、挑める条件、自発に使う物、宝箱の種類ごとに出るおもな物の一覧。">
+<meta property="og:title" content="マルチ一覧｜グラブル次の一歩ガイド">
+<meta property="og:description" content="グラブルの初心者～中級者向けマルチバトルの、挑める条件、自発に使う物、宝箱の種類ごとに出るおもな物の一覧。">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4e8c">
+<link rel="stylesheet" href="style.css?v=2.0">
+</head>
+<body>
+<nav class="tabs" aria-label="ページの切り替え">
+  <a href="index.html">ガイド</a>
+  <a href="multi.html" aria-current="page">マルチ一覧</a>
+  <a href="items.html">素材一覧</a>
+</nav>
+<main id="top">
+  <h1>マルチ一覧</h1>
+  <p class="lead">マルチバトルごとに、挑める条件と、箱の種類ごとに出るおもな物をまとめました。易しいものから順に並べています。下線の付いた札を押すと、<a href="items.html">素材一覧</a>でその素材の使い道が見られます。</p>
+  <p><span class="checked">内容を確かめた日: 2026年11月30日</span></p>
+  <details class="card legend">
+    <summary><b>箱の種類の見方</b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div id="box-legend"></div>
+    <p class="sub">箱の中身は、攻略サイトが挙げているおもな物だけで、全部ではありません。属性ごとにボスがいるマルチは、まとめて書いています。<span class="unsure">要確認</span>の印があるマルチは、記事の読み取りだけで、原文と照らし合わせきれていない所があります。</p>
+  </details>
+  <div id="multi-list"><p>読み込み中…</p></div>
+</main>
+<footer>
+  <span>非公式のファンメイドのページです。ゲームの権利は Cygames に帰属します。</span>
+  <button type="button" id="ver">v2.0</button>
+</footer>
+<a class="totop" href="#top" aria-label="いちばん上へ"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+<script src="version-history.js?v=2.0"></script>
+<script>VersionHistory.attach(document.getElementById('ver'), 'version.json');</script>
+<script src="data.js?v=2.0"></script>
+<script src="lists.js?v=2.0"></script>
+</body>
+</html>

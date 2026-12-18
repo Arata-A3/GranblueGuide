@@ -1,6 +1,6 @@
 {
-  "name": "グラブル次の一歩ガイド",
-  "short_name": "次の一歩",
+  "name": "グラブルガイド",
+  "short_name": "グラブルガイド",
   "description": "グラブルの初心者～中級者が、次に何をすればよいかを用語少なめで1歩ずつ確かめられる攻略ページ。",
   "start_url": "./",
   "display": "standalone",
@@ -8,28 +8,28 @@
   "theme_color": "#0f2f66",
   "icons": [
     {
-      "src": "icon.svg?v=2.1",
+      "src": "icon.svg?v=2.2",
       "sizes": "any",
       "type": "image/svg+xml"
     },
     {
-      "src": "icon-192.png?v=2.1",
+      "src": "icon-192.png?v=2.2",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "icon-512.png?v=2.1",
+      "src": "icon-512.png?v=2.2",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "icon-maskable-512.png?v=2.1",
+      "src": "icon-maskable-512.png?v=2.2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "apple-touch-icon.png?v=2.1",
+      "src": "apple-touch-icon.png?v=2.2",
       "sizes": "180x180",
       "type": "image/png"
     }

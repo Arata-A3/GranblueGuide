@@ -116,7 +116,7 @@ window.GBG_DATA = {
         { type: '赤箱', items: ['ヒヒイロカネ（低い確率・自発赤箱だけ）', '銀天の輝き', 'ダマスカス磁性粒子', '究竟の証', 'オメガユニット'] },
         { type: '金箱', items: ['メテオライト', '栄光の証', '覇者の証', '究竟の証', 'プシュケー'] },
       ],
-      src: [{ t: 'ゲームウィズ「アルバハHL」', u: 'https://xn--bck3aza1a2if6kra4ee0hf.gamewith.jp/article/show/63446', d: '2026年11月10日更新' }],
+      src: [{ t: 'ゲームウィズ「アルバハHL」', u: 'https://xn--bck3aza1a2if6kra4ee0hf.gamewith.jp/article/show/63446', d: '2026年12月19日更新' }],
     },
     {
       id: 'lucin', name: 'ダーク・ラプチャー（ルシファーN）', short: 'ルシファーN', level: '初心者', step: 6,
@@ -132,7 +132,7 @@ window.GBG_DATA = {
       src: [{ t: 'ゲームウィズ「ルシファーN」', u: 'https://xn--bck3aza1a2if6kra4ee0hf.gamewith.jp/article/show/146902', d: '2023年4月7日更新' }],
     },
     {
-      id: 'malice', name: 'マリスHL', short: 'マリスHL', level: '中級者', unsure: true,
+      id: 'malice', name: 'マリスHL', short: 'マリスHL', level: '中級者',
       what: 'マグナのボスが強くなった姿と戦うマルチ。刻の流砂がまれに出る。ここでは風のティアマト・マリスHLを例に載せています。',
       cond: 'Rank120以上・18人。ティアマト・マリスはメインクエスト66章のクリアが要る。',
       host: 'AP80と、ティアマト・マリスは緑星の輝きか黒星の輝き5個。1日1回。',
@@ -218,9 +218,9 @@ window.GBG_DATA = {
         { type: '戦貨ガチャ', items: ['天星器', '極星の晶核', 'ニューワールド・クォーツ'] },
         { type: '成績の報酬', items: ['勲章'] },
       ],
-      note: '果報の古箱は95HELLより上で出る。95・100HELLでは自発したときだけ出る。次回は2027年2月6日～13日、風が有利の予定。',
+      note: '果報の古箱は95HELLより上で出る。95・100HELLでは自発したときだけ出る。次回は2027年2月7日～14日、風が有利の予定。日程は変わることがある。',
       src: [
-        { t: 'ゲームウィズ「古戦場の日程とおすすめ編成」', u: 'https://xn--bck3aza1a2if6kra4ee0hf.gamewith.jp/article/show/28687', d: '2026年11月29日更新' },
+        { t: 'ゲームウィズ「古戦場の日程とおすすめ編成」', u: 'https://xn--bck3aza1a2if6kra4ee0hf.gamewith.jp/article/show/28687', d: '2026年12月22日更新' },
         { t: '神ゲー攻略「古戦場で初心者がやるべきことと進め方」', u: 'https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/%E6%B1%BA%E6%88%A6%EF%BC%81%E6%98%9F%E3%81%AE%E5%8F%A4%E6%88%A6%E5%A0%B4/%E5%8F%A4%E6%88%A6%E5%A0%B4-%E5%88%9D%E5%BF%83%E8%80%85.html', d: '2026年11月29日更新' },
       ],
     },
@@ -240,7 +240,7 @@ window.GBG_DATA = {
         { type: '金箱', items: ['刻の流砂（確定）'] },
         { type: '箱は不明', items: ['魔核トレジャー'] },
       ],
-      note: '2026年7月から、6人で戦う禁禍も順に追加されている。武器と召喚石に5凸が足される。',
+      note: '2026年7月から、6人で戦う禁禍も順に追加されている。12月には光の禁知も加わった。武器と召喚石に5凸が足される。',
       src: [
         { t: 'グラブル攻略wiki「禁禍シリーズ」', u: 'https://gbf-wiki.com/?HIGH+LEVEL%E3%83%9E%E3%83%AB%E3%83%81%E3%83%90%E3%83%88%E3%83%AB%E6%94%BB%E7%95%A5%E6%B3%95/%E7%A6%81%E7%A6%8D%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA', d: '2026年5月30日更新' },
         { t: 'ゲームウィズ「マルチバトル一覧」', u: 'https://xn--bck3aza1a2if6kra4ee0hf.gamewith.jp/article/show/46584', d: '2026年11月29日更新' },
@@ -259,14 +259,14 @@ window.GBG_DATA = {
       ],
       note: '福音の恩寵の称号は、パーティのキャラを全員同じ属性にしないと数えられない。',
       src: [
-        { t: 'ゲームウィズ「ルシファーHL」', u: 'https://xn--bck3aza1a2if6kra4ee0hf.gamewith.jp/article/show/147738', d: '2026年11月29日更新' },
-        { t: '神ゲー攻略「福音の恩寵の入手方法と使い道」', u: 'https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0/%E7%A6%8F%E9%9F%B3%E3%81%AE%E6%81%A9%E5%AF%B5.html', d: '2022年2月3日更新' },
+        { t: 'ゲームウィズ「ルシファーHL」', u: 'https://xn--bck3aza1a2if6kra4ee0hf.gamewith.jp/article/show/147738', d: '2026年12月7日更新' },
+        { t: '神ゲー攻略「福音の恩寵の入手方法と使い道」', u: 'https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0/%E7%A6%8F%E9%9F%B3%E3%81%AE%E6%81%A9%E5%AF%B5.html', d: '2026年12月16日更新' },
       ],
     },
     {
       id: 'revans', name: 'レヴァンスHL', short: 'レヴァンス', level: '中上級者', step: 12, unsure: true,
       what: 'レヴァンス武器が出る6人マルチ。武器をリビルドまで育てきると、もっと難しいマルチにも通用する。',
-      cond: 'Rank200以上・6人。記事の読み取りでは、ルシファーHLのクリアが条件。',
+      cond: 'Rank200以上・6人。編成のExtra枠の解放が要る。',
       host: 'AP100と、同じ属性の六竜HLで出る素材3個。ムゲンならイグナイトラブル。1日1回。',
       bosses: [
         { el: '火', name: 'ムゲンHL', host: 'イグナイトラブル' }, { el: '水', name: 'ディアスポラHL', host: 'アビサルトラジェディー' },
@@ -280,7 +280,7 @@ window.GBG_DATA = {
       ],
       note: 'ボスごとの専用素材は、ムゲンが滅尽の残気、シエテが星海の刃屑、コスモスが調停の裂布、ディアスポラが機神の基板、ジークフリートが滅竜の赫刃、アガスティアが壊祖の紋装甲。',
       src: [
-        { t: 'ゲームウィズ「ムゲンHL」ほか各ボスの記事', u: 'https://xn--bck3aza1a2if6kra4ee0hf.gamewith.jp/article/show/355009', d: '2026年11月更新' },
+        { t: 'ゲームウィズ「ムゲンHL」ほか各ボスの記事', u: 'https://xn--bck3aza1a2if6kra4ee0hf.gamewith.jp/article/show/355009', d: '2026年12月7日更新' },
         { t: 'ゲームウィズ「レヴァンスウェポン」', u: 'https://xn--bck3aza1a2if6kra4ee0hf.gamewith.jp/article/show/411851', d: '2026年11月24日更新' },
       ],
     },

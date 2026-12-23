@@ -18,7 +18,7 @@ const ok = (cond, name, detail = '') => {
 
 // ---- ファイルの点検 ----
 const V = JSON.parse(read('version.json')).version;
-const PAGES = ['index.html', 'multi.html', 'items.html'];
+const PAGES = ['index.html', 'daily.html', 'multi.html', 'items.html'];
 for (const p of PAGES) {
     const html = read(p);
     const vs = [...html.matchAll(/\?v=([\d.]+)/g)].map((m) => m[1]);
@@ -27,6 +27,15 @@ for (const p of PAGES) {
     ok(html.indexOf('granblueGuide.settings') < html.indexOf('style.css'), `${p} の明るさのスクリプトが CSS より前`);
 }
 ok(read('sw.js').includes(`const V = '${V}'`), `sw.js の V が ${V}`);
+for (const p of PAGES) ok(read('sw.js').includes(`'${p}'`), `sw.js に ${p} がある`);
+// どのページにも同じ3つのタブがあり、今のページの所に印がある
+const TAB_OF = { 'index.html': 'index.html', 'daily.html': 'daily.html', 'multi.html': 'multi.html', 'items.html': 'multi.html' };
+for (const p of PAGES) {
+    const nav = read(p).match(/<nav class="tabs"[\s\S]*?<\/nav>/)[0];
+    const tabs = [...nav.matchAll(/<a href="([^"]+)"( aria-current="page")?>([^<]+)<\/a>/g)];
+    ok(tabs.map((t) => t[3]).join(',') === '進め方,毎日やること,調べる', `${p} のタブが3つ`, tabs.map((t) => t[3]).join(','));
+    ok(tabs.filter((t) => t[2]).map((t) => t[1]).join() === TAB_OF[p], `${p} のタブの印`);
+}
 ok([...read('manifest.webmanifest').matchAll(/\?v=([\d.]+)/g)].every((m) => m[1] === V), `manifest の ?v= が ${V}`);
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{2B55}\u{FE0F}]/u;
 for (const f of readdirSync(ROOT).filter((f) => /\.(html|js|css|json|webmanifest)$/.test(f))) {
@@ -131,8 +140,8 @@ try {
         for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
         await sleep(300);
     };
-    for (const [sel, want] of [['a.t[href^="#g-"]', '属性'], ['a.t[href^="items.html#"]', '素材一覧で']]) {
-        await go(BASE + 'index.html');
+    for (const [page, sel, want] of [['index.html', 'a.t[href^="#g-"]', ''], ['index.html', 'a.t[href^="items.html#"]', '素材一覧で'], ['daily.html', 'a.t[href^="index.html#g-"]', '']]) {
+        await go(BASE + page);
         const pos = await ev(`(() => {
             const a = [...document.querySelectorAll('${sel}')].find((x) => x.closest('details') === null || x.closest('.node')) ;
             for (let p = a; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
@@ -142,17 +151,39 @@ try {
             return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
         })()`);
         await clickAt(pos.x, pos.y);
-        const r = await ev(`(() => {
+        await sleep(400);
+        const r = (await ev(`(() => { if (typeof __before === "undefined") return { moved: true, path: location.pathname };
             const d = document.querySelector('.term-pop');
             return { open: !!d && d.open, title: d ? d.querySelector('h2').textContent : '', text: d ? d.innerText : '',
                 moved: scrollY !== __before.y || location.hash !== __before.hash, word: __before.text, path: location.pathname };
-        })()`);
-        ok(r.open && !r.moved && r.path.endsWith('index.html') && r.text.length > 10 && (want === '属性' || r.text.includes(want)),
+        })()`)) || {};
+        ok(r.open && !r.moved && r.path.endsWith(page) && r.text.length > 10 && r.text.includes(want),
             `単語「${r.word}」を押すと説明の窓が出てページは動かない`, JSON.stringify(r));
         await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
         await sleep(200);
-        ok(await ev(`!document.querySelector('.term-pop').open`), 'Esc で説明の窓が閉じる');
+        ok(await ev(`!!document.querySelector('.term-pop') && !document.querySelector('.term-pop').open`), 'Esc で説明の窓が閉じる');
     }
+
+    // いまの自分に合わせる: 答えると次にやること3つが出て、いまここの印が付き、開き直しても残る
+    await go(BASE + 'index.html');
+    await ev(`localStorage.removeItem('granblueGuide.answers'); localStorage.removeItem('granblueGuide.now')`);
+    await go(BASE + 'index.html');
+    const ANSWERS = { tk: 2, el: 1, sh: 0, ju: 1, ke: 0, ko: 0 };
+    const hiddenBefore = await ev(`document.getElementById('next').hidden`);
+    for (const [q, v] of Object.entries(ANSWERS)) {
+        const pos = await ev(`(() => { const b = document.querySelector('.q[data-q="${q}"] button[data-v="${v}"]'); b.scrollIntoView({ block: 'center' });
+            const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+        await clickAt(pos.x, pos.y);
+    }
+    const diag = async () => ev(`({ shown: !document.getElementById('next').hidden,
+        steps: [...document.querySelectorAll('#next li a')].map((a) => a.getAttribute('href')).join(','),
+        now: document.querySelector('.node.now') ? document.querySelector('.node.now').id : '',
+        pressed: document.querySelectorAll('.q button[aria-pressed="true"]').length })`);
+    const d1 = await diag();
+    ok(hiddenBefore && d1.shown && d1.steps === '#s3,#s5,#s6' && d1.now === 's3' && d1.pressed === 6, '問いに答えると次にやること3つと印が出る', JSON.stringify(d1));
+    await go(BASE + 'index.html');
+    const d2 = await diag();
+    ok(d2.shown && d2.steps === d1.steps && d2.now === 's3' && d2.pressed === 6, '答えが開き直しても残る', JSON.stringify(d2));
 
     // 描く前の明るさ: app.js を止めて、head のスクリプトだけで当たるか
     await ev(`localStorage.setItem('granblueGuide.settings', JSON.stringify({ appearance: 'dark' }))`);

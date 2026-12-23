@@ -1,8 +1,8 @@
 // オフラインでも開けるようにする。ネットワークを優先し、つながらないときだけ保存した分を返す。
 const CACHE = 'granblueguide-v1';
-const V = '2.7';
+const V = '3.0';
 const FILES = [
-  './', 'index.html', 'multi.html', 'items.html', 'version.json', `manifest.webmanifest?v=${V}`,
+  './', 'index.html', 'daily.html', 'multi.html', 'items.html', 'version.json', `manifest.webmanifest?v=${V}`,
   `style.css?v=${V}`, `app.js?v=${V}`, `guide.js?v=${V}`, `data.js?v=${V}`, `lists.js?v=${V}`, `version-history.js?v=${V}`,
   `icon.svg?v=${V}`, `apple-touch-icon.png?v=${V}`, `icon-192.png?v=${V}`, `icon-512.png?v=${V}`, `icon-maskable-512.png?v=${V}`,
 ];

@@ -9,25 +9,25 @@
 <meta property="og:description" content="グラブルの初心者～中級者が、次に何をすればよいかを用語少なめで1歩ずつ確かめられる攻略ページ。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://arata-a3.github.io/GranblueGuide/og-image.png">
-<link rel="icon" href="icon.svg?v=2.7" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.7">
-<link rel="manifest" href="manifest.webmanifest?v=2.7">
+<link rel="icon" href="icon.svg?v=3.0" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.0">
+<link rel="manifest" href="manifest.webmanifest?v=3.0">
 <meta name="theme-color" content="#0f2f66">
 <script>try { const a = JSON.parse(localStorage.getItem('granblueGuide.settings') || '{}').appearance; if (a === 'light' || a === 'dark') document.documentElement.dataset.theme = a; } catch (e) { }</script>
-<link rel="stylesheet" href="style.css?v=2.7">
+<link rel="stylesheet" href="style.css?v=3.0">
 </head>
 <body>
 <nav class="tabs" aria-label="ページの切り替え">
-  <a href="index.html" aria-current="page">ガイド</a>
-  <a href="multi.html">マルチ一覧</a>
-  <a href="items.html">素材一覧</a>
+  <a href="index.html" aria-current="page">進め方</a>
+  <a href="daily.html">毎日やること</a>
+  <a href="multi.html">調べる</a>
 </nav>
 <main id="top">
   <h1>グラブル 次の一歩ガイド</h1>
   <p class="lead">「やることが多すぎて、何からやればいいか分からない」人のためのページです。上から順に読んで、自分に当てはまるステップから始めてください。</p>
   <p><span class="checked">内容を確かめた日: 2026年12月23日</span></p>
 
-  <p class="lead">点線の下線が付いた言葉は、押すと意味に飛びます。素材の名前は<a href="items.html">素材一覧</a>に、マルチの箱と出る物は<a href="multi.html">マルチ一覧</a>にまとめています。</p>
+  <p class="lead">点線の下線が付いた言葉は、押すと意味が小さな窓で出ます。日課や古戦場の過ごし方は「<a href="daily.html">毎日やること</a>」に、マルチの箱や素材の使い道は「<a href="multi.html">調べる</a>」にまとめています。</p>
 
   <h2 id="rules">迷ったときの3つの決まり</h2>
   <div class="card">
@@ -37,19 +37,51 @@
       <li><b><a class="t" href="#g-zokusei">属性</a>は1つに絞る。</b><br>
         6つの属性を同時に育てると、素材が足りなくなって全部が中途半端になります。まずは1つを強くし、残りはあとから。この1つを「得意属性」と呼びます。</li>
       <li><b>めずらしい素材は、使い道が決まるまで使わない。</b><br>
-        <a class="t" href="items.html#hihi">ヒヒイロカネ</a>、<a class="t" href="items.html#damas">ダマスカス鋼</a>、<a class="t" href="items.html#kongo">金剛晶</a>などは、使うとやり直せません。<a href="#dont">やってはいけないこと</a>も見てください。</li>
+        <a class="t" href="items.html#hihi">ヒヒイロカネ</a>、<a class="t" href="items.html#damas">ダマスカス鋼</a>、<a class="t" href="items.html#kongo">金剛晶</a>などは、使うとやり直せません。何から使うかは「<a href="items.html#rules">大事な素材の使い方</a>」に、順番まで書いています。</li>
     </ol>
   </div>
 
-  <h2 id="where">いまどこにいるかを確かめる</h2>
-  <p>ゲームの「<a class="t" href="#g-tokkun">シェロカルテの特別訓練</a>」を開くと、いまの段（だん）が分かります。当てはまるものを押すと、道のりに「いまここ」の印が付きます。印は、このブラウザに覚えておきます。</p>
-  <div class="where">
-    <a href="#s1" data-now="1"><b>ステップ1へ</b>まだ初段～七段の途中</a>
-    <a href="#s2" data-now="2"><b>ステップ2へ</b>七段まで終わって、八段の初伝にいる</a>
-    <a href="#s3" data-now="3"><b>ステップ3へ</b>初伝が終わって、九段の中伝にいる</a>
-    <a href="#s4" data-now="4"><b>ステップ4へ</b>中伝まで終わり、上伝が出ている</a>
-    <a href="#s9" data-now="9"><b>ステップ9へ</b>上伝も終わり、得意属性のマグナ編成がそろった</a>
-    <a href="#s1" data-now="1"><b>ステップ1へ</b>特別訓練のアイコンが見当たらない</a>
+  <h2 id="where">いまの自分に合わせる</h2>
+  <p>6つの問いに答えると、あなたが次にやること3つが出て、道のりに「いまここ」の印が付きます。特別訓練の進み具合は、ゲームの「<a class="t" href="#g-tokkun">シェロカルテの特別訓練</a>」を開くと分かります。答えは、このブラウザに覚えておきます。</p>
+  <div class="card diag">
+    <fieldset class="q" data-q="tk"><legend>1. 特別訓練はどこまで進んだ？</legend><div class="opts">
+      <button type="button" data-v="0">七段の途中、またはアイコンが無い</button>
+      <button type="button" data-v="1">八段の初伝にいる</button>
+      <button type="button" data-v="2">九段の中伝にいる</button>
+      <button type="button" data-v="3">上伝にいる</button>
+      <button type="button" data-v="4">上伝まで全部終えた</button>
+    </div></fieldset>
+    <fieldset class="q" data-q="el"><legend>2. 得意属性は？</legend><div class="opts">
+      <button type="button" data-v="0">まだ決めていない</button>
+      <button type="button" data-v="1">決めて、マグナ3の武器を集めている</button>
+      <button type="button" data-v="2">マグナ3の武器がそろった</button>
+    </div></fieldset>
+    <fieldset class="q" data-q="sh"><legend>3. 終末の神器は？</legend><div class="opts">
+      <button type="button" data-v="0">持っていない、または4凸より前</button>
+      <button type="button" data-v="1">4凸にした</button>
+      <button type="button" data-v="2">5凸にした</button>
+    </div></fieldset>
+    <fieldset class="q" data-q="ju"><legend>4. 十天衆は？</legend><div class="opts">
+      <button type="button" data-v="0">まだ1人もいない</button>
+      <button type="button" data-v="1">仲間にしたが、最終上限解放はまだ</button>
+      <button type="button" data-v="2">1人以上を最終上限解放した</button>
+    </div></fieldset>
+    <fieldset class="q" data-q="ke"><legend>5. 賢者は？</legend><div class="opts">
+      <button type="button" data-v="0">まだ1人もいない</button>
+      <button type="button" data-v="1">仲間にしたが、最終上限解放はまだ</button>
+      <button type="button" data-v="2">1人以上を最終上限解放した</button>
+    </div></fieldset>
+    <fieldset class="q" data-q="ko"><legend>6. 古戦場では？</legend><div class="opts">
+      <button type="button" data-v="0">まだ出たことがない</button>
+      <button type="button" data-v="1">出たが、戦貨ガチャ4箱に届かない</button>
+      <button type="button" data-v="2">毎回4箱と金剛晶を取れている</button>
+    </div></fieldset>
+    <div class="next" id="next" hidden>
+      <h3>あなたが次にやること</h3>
+      <ol></ol>
+      <p class="sub">上から順に進めてください。毎日の過ごし方は「<a href="daily.html">毎日やること</a>」にあります。</p>
+    </div>
+    <p class="diag-left" id="diag-left">残りの問いに答えると、ここに出ます。</p>
   </div>
 
   <h2 id="steps">道のり ステップ1～13</h2>
@@ -88,8 +120,12 @@
         </ol>
       </div>
       <p>初伝では、とても強い10人のキャラ「<a class="t" href="#g-juten">十天衆</a>」を仲間にするための素材がもらえます。また、ここを終えると「<a class="t" href="#g-tensei">天星器</a>」を強くするためのクエスト「天星器強化の試練」が出てきて、その素材をこのクエストだけで集められるようになります。</p>
+      <div class="box pick"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h12l-2.5 4 2.5 4H5"/></svg>迷ったらこれ</div>
+        <p>1人目は火の<b>エッセル</b>。攻略サイトでは、仲間にした直後も最終上限解放のあとも、いちばん高く評価されています。控えに入れておくだけで、アイテムの出る確率も上がります。</p>
+        <p>得意属性が決まっていて、その属性で使いたい十天衆がいるなら、その人でもかまいません。</p>
+      </div>
       <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
-        <p>「中伝」が選べるようになったら、ステップ3へ。もらった素材で、得意属性の十天衆を1人仲間にできれば十分です。</p>
+        <p>「中伝」が選べるようになったら、ステップ3へ。もらった素材で、十天衆を1人仲間にできれば十分です。</p>
       </div>
     </div>
   </details>
@@ -124,6 +160,9 @@
         </ol>
       </div>
       <p>どの属性を選んでも、ゲームの終わりまで通用します。「いちばん強い属性」を探すより、手持ちが多い属性を選ぶほうが早く強くなります。</p>
+      <div class="box pick"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h12l-2.5 4 2.5 4H5"/></svg>迷ったらこれ</div>
+        <p>手持ちで決めきれなければ<b>風</b>。次の古戦場は2027年2月7日～14日の予定で、風が有利です。十天衆のシエテも風で、評価が高い1人です。これはこのページの考えです。</p>
+      </div>
       <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
         <p>「この属性を強くする」と決めたら、ステップ5へ。</p>
       </div>
@@ -167,6 +206,13 @@
         <p>その先の5凸には、難しいマルチ「<a class="t" href="#g-lucifer">ルシファーHL</a>」で手に入る素材「<a class="t" href="items.html#onchou">福音の恩寵</a>」が要ります。いまは4凸で止めておき、5凸は<a href="#s12">ステップ12</a>で行います。</p>
       </div>
       <p class="gos"><a class="go" href="multi.html#lucin"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>ルシファーNの箱と出る物</a></p>
+      <div class="box pick"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h12l-2.5 4 2.5 4H5"/></svg>迷ったらこれ</div>
+        <ul>
+          <li>2つ目のスキルは<b>アルファ・ペンデュラム</b>。通常攻撃の上限が上がります。アビリティで戦う編成なら、ベータ・ペンデュラム。</li>
+          <li>5凸で付ける3つ目のスキルは、困ったら<b>強壮のペンデュラム</b>、通称渾身。</li>
+          <li>2本目からは、次の古戦場で有利な属性の、マグナ編成用の物から作ります。</li>
+        </ul>
+      </div>
       <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
         <p>終末の神器が4凸になったら、ステップ7へ。</p>
       </div>
@@ -184,11 +230,12 @@
         </ol>
       </div>
       <p>上伝は2026年5月に追加された、いちばん新しい段です。すでにクリアしているお題は、選んだ時点でクリア扱いになります。</p>
-      <div class="box note"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>ひとこと</div>
-        <p>お助けセットでどの賢者を選ぶかは、攻略サイトによって意見が分かれています。迷ったら、<b>得意属性の賢者</b>を選んでください。これはこのページの考えです。</p>
+      <div class="box pick"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h12l-2.5 4 2.5 4H5"/></svg>迷ったらこれ</div>
+        <p>お助けセットで選ぶ賢者は<b>カイム</b>。仲間にした直後と最終上限解放のあとの、どちらの評価でも高く挙げられています。得意属性の賢者に使いたい人がいるなら、その人でもかまいません。</p>
+        <p>上伝でもらえる「燦煌の晶石」は、金剛晶の代わりに使えます。</p>
       </div>
       <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
-        <p>得意属性の賢者が1人仲間になったら、ステップ8へ。</p>
+        <p>賢者が1人仲間になったら、ステップ8へ。</p>
       </div>
     </div>
   </details>
@@ -227,6 +274,9 @@
         <p>本戦3日目の「250HELL」で使う特別な肉「マリシャスクランプ」は、まだ勝てないので、ふつうの肉に替えてかまいません。救援は団の中だけに出します。団の外に出すと、団の点数が減るためです。</p>
       </div>
       <p class="gos"><a class="go" href="multi.html#kosenjo"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>古戦場のHELLと出る物</a></p>
+      <div class="box pick"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h12l-2.5 4 2.5 4H5"/></svg>迷ったらこれ</div>
+        <p>目標は3つだけ。予選で肉を500～800個、本戦で戦貨ガチャを4箱、勲章275個で金剛晶を1つ。金剛晶の使い道は、<a href="items.html#rules">大事な素材の使い方</a>に順番を書いています。日ごとの過ごし方は「<a href="daily.html#kosenjo">古戦場のとき</a>」にあります。</p>
+      </div>
       <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
         <p>1回の古戦場で「戦貨ガチャ4箱」と「金剛晶1つ」が取れたら、ステップ10へ。古戦場はこのあとも毎回、同じ目標で参加します。</p>
       </div>
@@ -247,6 +297,10 @@
       </div>
       <p>十天衆は、仲間にしてから最終上限解放まで、天星器を合わせて44本使います。ステップ9の古戦場のたびに少しずつ集めることになるので、長い目で進めてください。<a class="t" href="items.html#nijisei">虹星晶</a>などのほかの素材は、特別訓練で集められます。</p>
       <p class="gos"><a class="go" href="items.html#hihi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>ヒヒイロカネの出る所</a></p>
+      <div class="box pick"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h12l-2.5 4 2.5 4H5"/></svg>迷ったらこれ</div>
+        <p>最終上限解放する順は、火の<b>エッセル</b>、風の<b>シエテ</b>、土の<b>オクトー</b>。最終上限解放のあとの評価が高い3人です。得意属性の十天衆がいれば、その人を先にします。</p>
+        <p>さらに先の限界超越まで進めるなら、<b>シス</b>を最優先にします。</p>
+      </div>
       <div class="box done"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>終わりの目安</div>
         <p>得意属性の十天衆が1人、最終上限解放できたら、ステップ11へ。2人目からは、古戦場に合わせて少しずつでかまいません。</p>
       </div>
@@ -283,7 +337,7 @@
           <li>まず禁禍に、得意属性で救援から入って慣れる。</li>
           <li>出た武器を武器編成に入れ、勝てるようになったら自発に進む。</li>
           <li>編成が強くなったら<a class="t" href="#g-lucifer">ルシファーHL</a>に挑み、<a class="t" href="items.html#onchou">福音の恩寵</a>を手に入れて、終末の神器を5凸にする。5凸すると、3つ目のスキル、ペンデュラムを付けられます。</li>
-          <li>ルシファーHLをクリアし、Rank200になったら、レヴァンスにも挑む。</li>
+          <li>Rank200になり、編成のExtra枠を解放したら、レヴァンスにも挑む。</li>
         </ol>
       </div>
       <table>
@@ -292,7 +346,7 @@
         <tr><td>レヴァンス</td><td>中上級者向けのマルチ。武器を<a class="t" href="#g-rebuild">リビルド</a>まで育てきると、ルシゼロや天元のような、もっと難しいマルチに挑めるようになります。Rank200以上で、編成のExtra枠を解放していると挑めます。初めて行くと負けやすいので、救援から。</td></tr>
         <tr><td>ルシファーHL</td><td>終末の神器を5凸する素材が出る、6人で戦うマルチ。Rank170以上で、ルシファーN を自発してクリアしていると挑めます。弱体を消す、敵を遅くするなどの役割を分けて戦う、難しいマルチです。</td></tr>
       </table>
-      <p>ゲームウィズの記事によると、レヴァンスはルシファーHLのクリアが条件になっています。そのため、禁禍とルシファーHLを先に進め、レヴァンスはそのあとにします。</p>
+      <p>レヴァンスは、勝ちやすさで考えて、禁禍とルシファーHLのあとにします。</p>
       <div class="box note"><div class="box-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg>ひとこと</div>
         <p>福音の恩寵は、ルシファーHLを<b>1回目と5回目にクリアしたとき</b>、パーティの属性ごとに2個ずつもらえます。パーティのキャラを全員同じ属性にしないと、クリアに数えられません。救援で入ったクリアでも数えるかは、記事に書かれていませんでした。<span class="unsure">要確認</span></p>
         <p>古戦場の勲章で、終末のヴォロンテなどの代わりの素材と交換することもできますが、勲章には金剛晶などのほかに大事な交換先があるので、攻略サイトでは勧められていません。</p>
@@ -333,19 +387,6 @@
       <tr><td>天元</td><td>上級者向けの最難関クラスのマルチ。</td></tr>
       <tr><td>ヴェルサシア</td><td>いまいちばん難しいコンテンツ。</td></tr>
     </table>
-  </div>
-  </details>
-
-  <details class="more" id="daily">
-    <summary><h2>少しだけ毎日やること</h2><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-  <p>日課は増やしすぎると続きません。この3つだけで十分です。</p>
-  <div class="card">
-    <ol class="rules">
-      <li><b>開催中のイベントの「デイリー」を終える。</b> 報酬がよく、短い時間で終わります。</li>
-      <li><b>得意属性のマグナ3に参加する。</b> ステップ5の武器集めがそのまま日課になります。</li>
-      <li><b>特別訓練の残りのお題を1つ進める。</b> 終わっていれば、そのぶん別のことに時間を使ってください。</li>
-    </ol>
-    <p>1～2か月に1回ほどある大きなイベント「<a class="t" href="#g-kosenjo">古戦場</a>」の期間は、日課より古戦場を優先します。参加して報酬をもらうだけでも素材がたくさん集まります。</p>
   </div>
   </details>
 
@@ -412,7 +453,7 @@
       <dt id="g-juten">十天衆（じってんしゅう）</dt>
       <dd>とても強い10人のSSRキャラ。仲間にするにはたくさんの素材がいるが、特別訓練の初伝で素材がもらえる。</dd>
       <dt id="g-kenja">十賢者（じゅうけんじゃ）・賢者</dt>
-      <dd>十天衆と並ぶ強いキャラたち。「アーカルムの転生」というコンテンツの素材で仲間にする。特別訓練の上伝で素材がもらえる。</dd>
+      <dd>十天衆と並ぶ強いキャラたち。「アーカルムの転世」というコンテンツの素材で仲間にする。特別訓練の上伝で素材がもらえる。</dd>
       <dt id="g-tensei">天星器（てんせいき）</dt>
       <dd>主人公のジョブごとに用意された、長く使える武器。十天衆を仲間にするときにも関わる。</dd>
       <dt id="g-rokuryu">六竜武器</dt>
@@ -472,6 +513,7 @@
       <li><a href="https://xn--bck3aza1a2if6kra4ee0hf.gamewith.jp/article/show/437265">ゲームウィズ「終末を齎す黒羽の入手方法」</a> <small>2025年8月29日更新</small></li>
       <li><a href="https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0/%E7%A6%8F%E9%9F%B3%E3%81%AE%E6%81%A9%E5%AF%B5.html">神ゲー攻略「福音の恩寵の入手方法と使い道」</a> <small>2026年12月16日更新</small></li>
       <li><a href="https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0/%E7%B5%82%E6%9C%AB%E3%81%AE%E6%9A%97%E6%99%B6.html">神ゲー攻略「終末の暗晶の入手方法と使い道」</a> <small>2025年10月9日更新</small></li>
+      <li><a href="https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/%E3%82%B2%E3%83%BC%E3%83%A0%E7%9F%A5%E8%AD%98/%E5%8D%81%E5%A4%A9%E8%A1%86.html">神ゲー攻略「十天衆のおすすめと評価」</a> <small>2026年12月18日更新</small></li>
       <li><a href="https://www.famitsu.com/article/202512/62100">ファミ通.com「グラブル生放送発表まとめ」</a> <small>2025年12月29日</small></li>
     </ul>
   </div>
@@ -480,13 +522,13 @@
 </main>
 <footer>
   <span>非公式のファンメイドのページです。ゲームの権利は Cygames に帰属します。</span>
-  <button type="button" id="ver">v2.7</button>
+  <button type="button" id="ver">v3.0</button>
 </footer>
 <a class="totop" href="#top" aria-label="いちばん上へ"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
-<script src="version-history.js?v=2.7"></script>
+<script src="version-history.js?v=3.0"></script>
 <script>VersionHistory.attach(document.getElementById('ver'), 'version.json');</script>
-<script src="app.js?v=2.7"></script>
-<script src="data.js?v=2.7"></script>
-<script src="guide.js?v=2.7"></script>
+<script src="app.js?v=3.0"></script>
+<script src="data.js?v=3.0"></script>
+<script src="guide.js?v=3.0"></script>
 </body>
 </html>

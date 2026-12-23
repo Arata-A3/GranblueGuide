@@ -81,6 +81,60 @@
         }
     }
 
+    // 単語の説明: ページを動かさずに、小さな窓で見せる
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    let pop = null;
+    function termPop(title, body, more) {
+        if (!pop) {
+            pop = makeDialog('term-pop', '', '<p class="term-body"></p><p class="term-more"></p>');
+        }
+        pop.setAttribute('aria-label', title);
+        pop.querySelector('h2').textContent = title;
+        pop.querySelector('.term-body').innerHTML = body;
+        pop.querySelector('.term-more').innerHTML = more || '';
+        pop.querySelector('.term-more').hidden = !more;
+        if (!pop.open) pop.showModal();
+        pop.querySelector('.panel-body').scrollTop = 0;
+        pop.querySelector('.panel-close').focus();
+    }
+    // ほかのページから用語を引くときは、進め方のページの用語の一覧を読んで使う
+    let glossary = null;
+    function getGlossary() {
+        if (!glossary) {
+            glossary = fetch('index.html').then((r) => r.text()).then((t) => new DOMParser().parseFromString(t, 'text/html'));
+            glossary.catch(() => { glossary = null; });
+        }
+        return glossary;
+    }
+    function fromDoc(doc, id) {
+        const dt = doc.getElementById(id);
+        if (!dt || dt.tagName !== 'DT') return false;
+        const dd = dt.nextElementSibling;
+        termPop(dt.textContent, dd ? dd.innerHTML : '');
+        return true;
+    }
+    // 窓で見せられたら true。読み込みが要るときも true を返し、だめなら本来のリンク先へ移る。
+    function showTerm(a) {
+        const href = a.getAttribute('href');
+        if (href.startsWith('#')) return fromDoc(document, decodeURIComponent(href.slice(1)));
+        const g = /^index\.html#(g-.+)$/.exec(href);
+        if (g) {
+            getGlossary().then((doc) => { if (!fromDoc(doc, decodeURIComponent(g[1]))) location.href = href; })
+                .catch(() => { location.href = href; });
+            return true;
+        }
+        const m = /^items\.html#(.+)$/.exec(href);
+        const D = window.GBG_DATA;
+        const it = m && D && D.items.find((x) => x.id === decodeURIComponent(m[1]));
+        if (!it) return false;
+        termPop(it.name + (it.yomi ? `（${it.yomi}）` : ''), esc(it.desc), `<a href="${esc(href)}">素材一覧で使い道と出る所を見る</a>`);
+        return true;
+    }
+    document.addEventListener('click', (e) => {
+        const t = e.target.closest('a.t');
+        if (t && !e.ctrlKey && !e.metaKey && !e.shiftKey && showTerm(t)) e.preventDefault();
+    });
+
     build();
     applyTheme(load().appearance);
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(load().appearance));

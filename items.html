@@ -9,34 +9,60 @@
 <meta property="og:description" content="グラブルの素材・アイテムの、何に使うか（使い道）と、どのマルチのどの箱で出るか（出る所）の一覧。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://arata-a3.github.io/GranblueGuide/og-image.png">
-<link rel="icon" href="icon.svg?v=2.7" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.7">
-<link rel="manifest" href="manifest.webmanifest?v=2.7">
+<link rel="icon" href="icon.svg?v=3.0" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.0">
+<link rel="manifest" href="manifest.webmanifest?v=3.0">
 <meta name="theme-color" content="#0f2f66">
 <script>try { const a = JSON.parse(localStorage.getItem('granblueGuide.settings') || '{}').appearance; if (a === 'light' || a === 'dark') document.documentElement.dataset.theme = a; } catch (e) { }</script>
-<link rel="stylesheet" href="style.css?v=2.7">
+<link rel="stylesheet" href="style.css?v=3.0">
 </head>
 <body>
 <nav class="tabs" aria-label="ページの切り替え">
-  <a href="index.html">ガイド</a>
-  <a href="multi.html">マルチ一覧</a>
-  <a href="items.html" aria-current="page">素材一覧</a>
+  <a href="index.html">進め方</a>
+  <a href="daily.html">毎日やること</a>
+  <a href="multi.html" aria-current="page">調べる</a>
 </nav>
 <main id="top">
+  <nav class="seg" aria-label="調べるものの切り替え"><a href="multi.html">マルチ</a><a href="items.html" aria-current="page">素材</a></nav>
   <h1>素材一覧</h1>
   <p class="lead">素材ごとに「何に使うか」と「どこで出るか」をまとめました。「出る所」の札を押すと、<a href="multi.html">マルチ一覧</a>のそのマルチに飛びます。</p>
   <p><span class="checked">内容を確かめた日: 2026年12月23日</span></p>
+  <h2 id="rules">大事な素材の使い方</h2>
+  <p>めずらしい素材は、使うとやり直せません。迷ったら、下の表の上から順に使います。攻略サイトの神ゲー攻略の優先度をもとにまとめました。</p>
+  <div class="card">
+    <table class="rules-table">
+      <tr><th>素材</th><th>先に使う所</th><th>使わない所</th></tr>
+      <tr><td><a href="#hihi">ヒヒイロカネ</a></td><td>1. 終末の神器の5凸<br>2. 十天衆を仲間にする<br>3. 十天衆の最終上限解放<br>4. 十天衆の限界超越</td><td>十天衆の見た目を変える強化。終末の神器のLv250や、破壊武器はあと回し。</td></tr>
+      <tr><td><a href="#kongo">金剛晶</a></td><td>1. ベルゼバブの召喚石<br>2. 与えるダメージが上がるアーカルム召喚石。サン、ムーン、ハングドマン、ジャッジメント、スター、デスなど</td><td>HPが上がるアーカルム召喚石、神石、天司の召喚石はあと回し。</td></tr>
+      <tr><td><a href="#ryusa">刻の流砂</a></td><td>1. ルシフェルの超越、ウロボロス・ミニステル<br>2. 賢者の武器のうち、ムーン、サン、ハングドマンの物</td><td>終末の神器のLv250はあと回し。神秘の天象儀での交換に使わない。</td></tr>
+      <tr><td><a href="#damas">ダマスカス鋼</a></td><td>期間限定の武器や、手に入れにくい武器の凸</td><td>マルチで何度でも出る武器。集めれば凸にできるため。</td></tr>
+      <tr><td>至極の指輪</td><td>十天衆、よく使うキャラ、フルオートで使うキャラ</td><td>あまり使わないキャラ。</td></tr>
+    </table>
+  </div>
+  <details class="more" id="rules-src">
+    <summary><h2>使い方の決まりで調べた資料</h2><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <div class="card">
+    <ul class="src">
+      <li><a href="https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0/%E3%83%92%E3%83%92%E3%82%A4%E3%83%AD%E3%82%AB%E3%83%8D.html">神ゲー攻略「ヒヒイロカネの入手方法と使い道」</a> <small>2026年12月16日更新</small></li>
+      <li><a href="https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0/%E9%87%91%E5%89%9B%E6%99%B6.html">神ゲー攻略「金剛晶の入手方法と使い道」</a> <small>2026年12月16日更新</small></li>
+      <li><a href="https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0/%E5%88%BB%E3%81%AE%E6%B5%81%E7%A0%82.html">神ゲー攻略「刻の流砂の入手方法と使い道」</a> <small>2026年12月16日更新</small></li>
+      <li><a href="https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0/%E3%83%80%E3%83%9E%E3%82%B9%E3%82%AB%E3%82%B9%E9%8B%BC.html">神ゲー攻略「ダマスカス鋼の入手方法と使い道」</a></li>
+      <li><a href="https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0/%E8%87%B3%E6%A5%B5%E3%81%AE%E6%8C%87%E8%BC%AA.html">神ゲー攻略「至極の指輪の入手方法と使い道」</a></li>
+    </ul>
+  </div>
+  </details>
+  <h2 id="list">素材ごとの使い道と出る所</h2>
   <div id="item-list"><p>読み込み中…</p></div>
 </main>
 <footer>
   <span>非公式のファンメイドのページです。ゲームの権利は Cygames に帰属します。</span>
-  <button type="button" id="ver">v2.7</button>
+  <button type="button" id="ver">v3.0</button>
 </footer>
 <a class="totop" href="#top" aria-label="いちばん上へ"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
-<script src="version-history.js?v=2.7"></script>
+<script src="version-history.js?v=3.0"></script>
 <script>VersionHistory.attach(document.getElementById('ver'), 'version.json');</script>
-<script src="app.js?v=2.7"></script>
-<script src="data.js?v=2.7"></script>
-<script src="lists.js?v=2.7"></script>
+<script src="app.js?v=3.0"></script>
+<script src="data.js?v=3.0"></script>
+<script src="lists.js?v=3.0"></script>
 </body>
 </html>

@@ -204,3 +204,8 @@ dialog.panel::backdrop { background: rgba(0,0,0,.45); }
   background: var(--skip-soft); border-radius: 6px; padding: 0 6px; vertical-align: .08em; }
 .chip .note { margin-left: 2px; background: none; padding: 0; }
 .multi h3 .note { margin-left: 0; }
+/* 単語の説明の窓 */
+dialog.term-pop { max-height: min(70vh, 520px); }
+.term-pop .panel-body { padding: 12px 16px 16px; overflow-y: auto; max-height: calc(min(70vh, 520px) - 60px); }
+.term-pop .term-body { margin: 0; line-height: 1.8; }
+.term-pop .term-more { margin: 12px 0 0; font-size: .92em; }

@@ -126,6 +126,34 @@ try {
     }
     ok(theme.history, '変更の記録が開く');
 
+    // 単語のリンク: 本物のマウスで押すと、ページを動かさずに説明の窓が出る
+    const clickAt = async (x, y) => {
+        for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+        await sleep(300);
+    };
+    for (const [sel, want] of [['a.t[href^="#g-"]', '属性'], ['a.t[href^="items.html#"]', '素材一覧で']]) {
+        await go(BASE + 'index.html');
+        const pos = await ev(`(() => {
+            const a = [...document.querySelectorAll('${sel}')].find((x) => x.closest('details') === null || x.closest('.node')) ;
+            for (let p = a; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
+            a.scrollIntoView({ block: 'center' });
+            const r = a.getClientRects()[0];
+            window.__before = { y: scrollY, hash: location.hash, text: a.textContent };
+            return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        })()`);
+        await clickAt(pos.x, pos.y);
+        const r = await ev(`(() => {
+            const d = document.querySelector('.term-pop');
+            return { open: !!d && d.open, title: d ? d.querySelector('h2').textContent : '', text: d ? d.innerText : '',
+                moved: scrollY !== __before.y || location.hash !== __before.hash, word: __before.text, path: location.pathname };
+        })()`);
+        ok(r.open && !r.moved && r.path.endsWith('index.html') && r.text.length > 10 && (want === '属性' || r.text.includes(want)),
+            `単語「${r.word}」を押すと説明の窓が出てページは動かない`, JSON.stringify(r));
+        await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+        await sleep(200);
+        ok(await ev(`!document.querySelector('.term-pop').open`), 'Esc で説明の窓が閉じる');
+    }
+
     // 描く前の明るさ: app.js を止めて、head のスクリプトだけで当たるか
     await ev(`localStorage.setItem('granblueGuide.settings', JSON.stringify({ appearance: 'dark' }))`);
     await go('about:blank');

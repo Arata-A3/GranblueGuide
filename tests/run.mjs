@@ -33,6 +33,10 @@ for (const f of readdirSync(ROOT).filter((f) => /\.(html|js|css|json|webmanifest
     const m = read(f).match(EMOJI);
     ok(!m, `${f} に絵文字が無い`, m && m[0]);
 }
+// 移動のときになめらかに流れるスクロールは酔いやすいので使わない
+for (const f of readdirSync(ROOT).filter((f) => /\.(js|css|html)$/.test(f))) {
+    ok(!/smooth/.test(read(f)), `${f} になめらかなスクロールが無い`);
+}
 
 // ---- 配信 ----
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };

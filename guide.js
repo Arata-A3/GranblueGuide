@@ -34,7 +34,9 @@
         if (el) {
             e.preventDefault();
             history.replaceState(null, '', '#' + id);
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            el.scrollIntoView({ block: 'start' });
+            el.classList.add('flash');
+            setTimeout(() => el.classList.remove('flash'), 1600);
         }
     });
 

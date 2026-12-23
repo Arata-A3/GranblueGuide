@@ -3,6 +3,11 @@
     'use strict';
     const D = window.GBG_DATA;
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    // 「刻の流砂（低い確率）」のように終わりに付いた注記を、括弧を外して小さな札にする
+    function withNote(text) {
+        const m = /^(.*?)[（(]([^（）()]*)[）)]$/.exec(String(text));
+        return m ? `${esc(m[1])}<small class="note">${esc(m[2])}</small>` : esc(text);
+    }
     const EL = { 火: 'fire', 水: 'water', 土: 'earth', 風: 'wind', 光: 'light', 闇: 'dark' };
 
     // 素材の名前（別名を含む）→ 素材一覧の id
@@ -14,8 +19,8 @@
     function chip(text, here) {
         const base = text.replace(/[（(].*$/, '');
         const id = nameToId.get(base);
-        if (id) return `<a class="chip l" href="${here ? '' : 'items.html'}#${id}">${esc(text)}</a>`;
-        return `<span class="chip">${esc(text)}</span>`;
+        if (id) return `<a class="chip l" href="${here ? '' : 'items.html'}#${id}">${withNote(text)}</a>`;
+        return `<span class="chip">${withNote(text)}</span>`;
     }
 
     function boxTag(type) {
@@ -25,7 +30,7 @@
 
     function srcList(src) {
         return `<details class="src-mini"><summary>調べた資料</summary><ul>${src.map((s) =>
-            `<li><a href="${esc(s.u)}" rel="noopener" target="_blank">${esc(s.t)}</a>（${esc(s.d)}）</li>`).join('')}</ul></details>`;
+            `<li><a href="${esc(s.u)}" rel="noopener" target="_blank">${esc(s.t)}</a> <small>${esc(s.d)}</small></li>`).join('')}</ul></details>`;
     }
 
     function renderMulti(root) {
@@ -41,7 +46,7 @@
             const boxes = m.boxes.map((b) => `<div class="box-row">${boxTag(b.type)}<div class="chips">${b.items.map((i) => chip(i)).join('')}</div></div>`).join('');
             const unsure = m.unsure ? ` <span class="unsure">要確認</span>` : '';
             return `<article class="card multi" id="${m.id}" data-lv="${m.level}">
-  <h3>${esc(m.name)}<span class="lv lv-${levels.indexOf(m.level)}">${esc(m.level)}</span>${step}</h3>
+  <h3>${withNote(m.name)}<span class="lv lv-${levels.indexOf(m.level)}">${esc(m.level)}</span>${step}</h3>
   <p class="what">${esc(m.what)}</p>
   <dl class="cond"><dt>挑める条件</dt><dd>${esc(m.cond)}</dd><dt>自発に使う物</dt><dd>${esc(m.host)}</dd></dl>
   ${bosses}${table}
@@ -72,12 +77,12 @@
             const w = where.get(it.id);
             const fromMulti = w ? Array.from(w.values()).map((x) =>
                 `<a class="chip l" href="multi.html#${x.m.id}">${esc(x.m.short || x.m.name)}<small>${esc(x.boxes.join('・'))}</small></a>`).join('') : '';
-            const other = (it.from || []).map((f) => `<span class="chip">${esc(f)}</span>`).join('');
+            const other = (it.from || []).map((f) => `<span class="chip">${withNote(f)}</span>`).join('');
             const tagHtml = (it.tags || []).map((t) => `<span class="tg${t === '大事に使う' ? ' tg-warn' : ''}">${esc(t)}</span>`).join('');
             return `<article class="card item" id="${it.id}" data-lv="${(it.tags || []).join(' ')}" data-name="${esc([it.name, it.yomi || ''].concat(it.alias || []).join(' '))}">
   <h3>${esc(it.name)}${it.yomi ? `<small>（${esc(it.yomi)}）</small>` : ''}${tagHtml}</h3>
   <p>${esc(it.desc)}</p>
-  <div class="kv"><span class="k">使い道</span>${it.use.length ? `<ul>${it.use.map((u) => `<li>${esc(u)}</li>`).join('')}</ul>` : '<span class="sub">このページでは調べきれていません。</span>'}</div>
+  <div class="kv"><span class="k">使い道</span>${it.use.length ? `<ul>${it.use.map((u) => `<li>${withNote(u)}</li>`).join('')}</ul>` : '<span class="sub">このページでは調べきれていません。</span>'}</div>
   <div class="kv"><span class="k">出る所</span><div class="chips">${fromMulti}${other}${!fromMulti && !other ? '<span class="sub">このページでは調べきれていません。</span>' : ''}</div></div>
 </article>`;
         }).join('');
